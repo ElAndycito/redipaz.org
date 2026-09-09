@@ -1,0 +1,105 @@
+import Link from 'next/link'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import { navLinks, siteInfo } from '@/lib/site-data'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TwitterIcon,
+  YoutubeIcon,
+} from '@/components/social-icons'
+
+const socials = [
+  { label: 'Twitter', href: siteInfo.social.twitter, Icon: TwitterIcon },
+  { label: 'Facebook', href: siteInfo.social.facebook, Icon: FacebookIcon },
+  { label: 'Instagram', href: siteInfo.social.instagram, Icon: InstagramIcon },
+  { label: 'YouTube', href: siteInfo.social.youtube, Icon: YoutubeIcon },
+]
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+        <div className="lg:col-span-1">
+          <div className="flex items-center gap-2.5">
+            <span className="flex size-9 items-center justify-center rounded-md bg-accent font-serif text-sm font-bold text-accent-foreground">
+              RP
+            </span>
+            <span className="font-serif text-lg font-bold">{siteInfo.name}</span>
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">
+            {siteInfo.fullName}. {siteInfo.mission}
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-accent">
+            Navegación
+          </h3>
+          <ul className="mt-4 space-y-2.5">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-accent">
+            Contacto
+          </h3>
+          <ul className="mt-4 space-y-3 text-sm text-primary-foreground/75">
+            <li className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{siteInfo.address}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Mail className="mt-0.5 size-4 shrink-0 text-accent" />
+              <a href={`mailto:${siteInfo.email}`} className="hover:text-primary-foreground">
+                {siteInfo.email}
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Phone className="mt-0.5 size-4 shrink-0 text-accent" />
+              <span>{siteInfo.phone}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-accent">
+            Síguenos
+          </h3>
+          <div className="mt-4 flex gap-3">
+            {socials.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex size-10 items-center justify-center rounded-md border border-primary-foreground/20 text-primary-foreground/80 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground"
+              >
+                <Icon className="size-4" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-primary-foreground/15">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-primary-foreground/60 sm:flex-row sm:px-6 lg:px-8">
+          <p>
+            © {new Date().getFullYear()} {siteInfo.name}. Todos los derechos reservados.
+          </p>
+          <p>{siteInfo.fullName}</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
