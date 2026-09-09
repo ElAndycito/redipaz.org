@@ -179,6 +179,110 @@ export const partners: Partner[] = [
 ]
 
 // -----------------------------------------------------------------------------
+// QUIÉNES SOMOS
+// -----------------------------------------------------------------------------
+
+export const aboutIntro = {
+  eyebrow: 'Quiénes somos',
+  title: 'Una red latinoamericana al servicio de la paz',
+  lead: 'La Red Interuniversitaria por la Paz reúne a comunidades académicas comprometidas con la investigación, la enseñanza y la incidencia social en torno a la construcción de paz, la memoria histórica y la reconciliación.',
+}
+
+export const mission = {
+  title: 'Nuestra misión',
+  body: 'Articular a profesores, estudiantes e instituciones de educación superior de América Latina para producir y difundir conocimiento riguroso sobre paz, memoria y derechos humanos, fortaleciendo el diálogo entre la universidad, las comunidades y los territorios.',
+}
+
+export const vision = {
+  title: 'Nuestra visión',
+  body: 'Ser en 2030 la principal red universitaria de la región en estudios de paz, reconocida por su producción académica, su formación de nuevas generaciones de investigadores y su capacidad de incidir en políticas públicas orientadas a la reconciliación.',
+}
+
+export type TimelineEvent = {
+  year: string
+  title: string
+  description: string
+}
+
+export const timeline: TimelineEvent[] = [
+  {
+    year: '2016',
+    title: 'Fundación de la red',
+    description:
+      'Cinco universidades colombianas firman el acuerdo fundacional para articular sus grupos de investigación en estudios de paz.',
+  },
+  {
+    year: '2018',
+    title: 'Primer congreso internacional',
+    description:
+      'Se realiza el primer congreso regional con la participación de instituciones de México, Argentina y Chile.',
+  },
+  {
+    year: '2020',
+    title: 'Semilleros de investigación',
+    description:
+      'Nacen los semilleros estudiantiles y la red adopta un modelo de trabajo virtual que amplía su alcance a toda América Latina.',
+  },
+  {
+    year: '2022',
+    title: 'Repositorio abierto',
+    description:
+      'Se lanza el repositorio de acceso abierto que reúne publicaciones, tesis y recursos pedagógicos de todos los nodos.',
+  },
+  {
+    year: '2025',
+    title: 'Consolidación regional',
+    description:
+      'La red supera las 17 universidades aliadas y consolida sus líneas de memoria histórica, pedagogía y reconciliación.',
+  },
+]
+
+export type Objective = {
+  id: string
+  title: string
+  description: string
+}
+
+export const objectives: Objective[] = [
+  {
+    id: 'o1',
+    title: 'Investigar',
+    description:
+      'Promover investigación colaborativa e interdisciplinaria sobre paz, conflicto, memoria y reconciliación en la región.',
+  },
+  {
+    id: 'o2',
+    title: 'Formar',
+    description:
+      'Acompañar a nuevas generaciones de investigadores mediante semilleros, cátedras y programas de intercambio académico.',
+  },
+  {
+    id: 'o3',
+    title: 'Difundir',
+    description:
+      'Publicar y divulgar conocimiento en acceso abierto para ampliar el impacto social de la producción universitaria.',
+  },
+  {
+    id: 'o4',
+    title: 'Incidir',
+    description:
+      'Aportar evidencia y análisis a los debates públicos y a las políticas orientadas a la construcción de paz.',
+  },
+  {
+    id: 'o5',
+    title: 'Articular',
+    description:
+      'Tejer alianzas entre universidades, comunidades y organizaciones sociales en distintos territorios.',
+  },
+  {
+    id: 'o6',
+    title: 'Dialogar',
+    description:
+      'Crear espacios de encuentro entre la academia, las víctimas y los actores del territorio para la reconciliación.',
+  },
+]
+
+// -----------------------------------------------------------------------------
 
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('es-CO', {
