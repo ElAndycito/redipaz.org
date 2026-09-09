@@ -103,6 +103,50 @@ export const newsItems: NewsItem[] = [
       'Abrimos inscripciones para estudiantes de pregrado y posgrado interesados en sumarse a los semilleros de la red.',
     image: '/images/event-1.png',
   },
+  {
+    id: 'n5',
+    slug: 'seminario-pedagogias-paz-2025',
+    title: 'Seminario internacional de pedagogías para la paz',
+    date: '2025-10-24',
+    type: 'proximo-evento',
+    category: 'Seminario',
+    excerpt:
+      'Tres días de conferencias y mesas de trabajo sobre la enseñanza de la paz en la educación superior latinoamericana.',
+    image: '/images/event-2.png',
+  },
+  {
+    id: 'n6',
+    slug: 'nuevo-nodo-cono-sur',
+    title: 'La red suma un nuevo nodo en el Cono Sur',
+    date: '2024-11-12',
+    type: 'noticia',
+    category: 'Institucional',
+    excerpt:
+      'Dos universidades del Cono Sur se integran formalmente a la red, ampliando su presencia regional y sus líneas de trabajo.',
+    image: '/images/event-3.png',
+  },
+  {
+    id: 'n7',
+    slug: 'encuentro-semilleros-2024',
+    title: 'Encuentro nacional de semilleros de investigación',
+    date: '2024-09-05',
+    type: 'evento-pasado',
+    category: 'Encuentro',
+    excerpt:
+      'Estudiantes de ocho universidades presentaron sus avances de investigación en estudios de paz y memoria.',
+    image: '/images/event-1.png',
+  },
+  {
+    id: 'n8',
+    slug: 'foro-memoria-reconciliacion-2023',
+    title: 'Foro regional: memoria y reconciliación',
+    date: '2023-05-19',
+    type: 'evento-pasado',
+    category: 'Foro',
+    excerpt:
+      'Académicos, víctimas y organizaciones sociales dialogaron sobre los desafíos de la reconciliación en los territorios.',
+    image: '/images/event-2.png',
+  },
 ]
 
 // -----------------------------------------------------------------------------
