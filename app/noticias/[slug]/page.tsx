@@ -1,0 +1,74 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ArrowLeft, CalendarDays } from 'lucide-react'
+import { formatDate, newsItems, newsTypeLabels } from '@/lib/site-data'
+
+export function generateStaticParams() {
+  return newsItems.map((item) => ({ slug: item.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const item = newsItems.find((i) => i.slug === slug)
+  if (!item) return { title: 'Noticia no encontrada — REDIPAZ' }
+  return { title: `${item.title} — REDIPAZ`, description: item.excerpt }
+}
+
+export default async function NewsDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const item = newsItems.find((i) => i.slug === slug)
+  if (!item) notFound()
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+      <Link
+        href="/noticias"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
+      >
+        <ArrowLeft className="size-4" />
+        Volver a noticias y eventos
+      </Link>
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold tracking-wide text-secondary-foreground">
+          {newsTypeLabels[item.type]}
+        </span>
+        <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold tracking-wide text-accent-foreground">
+          {item.category}
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+          <CalendarDays className="size-4 text-accent" />
+          <time dateTime={item.date}>{formatDate(item.date)}</time>
+        </span>
+      </div>
+
+      <h1 className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-foreground text-balance sm:text-5xl">
+        {item.title}
+      </h1>
+
+      <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-xl border border-border">
+        <Image
+          src={item.image || '/placeholder.svg'}
+          alt={item.title}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 768px"
+          className="object-cover"
+        />
+      </div>
+
+      <p className="mt-10 text-lg leading-relaxed text-muted-foreground text-pretty">
+        {item.excerpt}
+      </p>
+    </article>
+  )
+}

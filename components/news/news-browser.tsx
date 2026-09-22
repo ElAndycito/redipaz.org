@@ -1,8 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ChevronLeft, ChevronRight, SearchX } from 'lucide-react'
+import { SearchX } from 'lucide-react'
 import { EventCard } from '@/components/cards/event-card'
+import { Pagination } from '@/components/pagination'
 import { newsTypeLabels, type NewsItem, type NewsType } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
@@ -101,47 +102,12 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
         </div>
       )}
 
-      {pageCount > 1 && (
-        <nav
-          className="mt-12 flex items-center justify-center gap-2"
-          aria-label="Paginación de noticias"
-        >
-          <button
-            type="button"
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            aria-label="Página anterior"
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-accent disabled:pointer-events-none disabled:opacity-40"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => setPage(n)}
-              aria-current={n === currentPage ? 'page' : undefined}
-              className={cn(
-                'inline-flex size-9 items-center justify-center rounded-lg border text-sm font-medium transition-colors',
-                n === currentPage
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-border bg-card text-foreground hover:border-accent',
-              )}
-            >
-              {n}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
-            disabled={currentPage === pageCount}
-            aria-label="Página siguiente"
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-accent disabled:pointer-events-none disabled:opacity-40"
-          >
-            <ChevronRight className="size-4" />
-          </button>
-        </nav>
-      )}
+      <Pagination
+        page={currentPage}
+        pageCount={pageCount}
+        onPageChange={setPage}
+        ariaLabel="Paginación de noticias"
+      />
     </div>
   )
 }

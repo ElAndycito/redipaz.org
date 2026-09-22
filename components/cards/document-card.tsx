@@ -6,7 +6,7 @@ export type DocumentItem = {
   title: string
   year: number
   fileSize: string
-  downloadUrl: string
+  downloadUrl?: string
 }
 
 export function DocumentCard({ document }: { document: DocumentItem }) {
@@ -23,14 +23,21 @@ export function DocumentCard({ document }: { document: DocumentItem }) {
         </p>
       </div>
 
-      <Link
-        href={document.downloadUrl}
-        aria-label={`Descargar ${document.title}`}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
-      >
-        <Download className="size-4" />
-        <span className="hidden sm:inline">Descargar</span>
-      </Link>
+      {document.downloadUrl ? (
+        <Link
+          href={document.downloadUrl}
+          aria-label={`Descargar ${document.title}`}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85"
+        >
+          <Download className="size-4" />
+          <span className="hidden sm:inline">Descargar</span>
+        </Link>
+      ) : (
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium text-muted-foreground">
+          <Download className="size-4" />
+          <span className="hidden sm:inline">Próximamente</span>
+        </span>
+      )}
     </div>
   )
 }

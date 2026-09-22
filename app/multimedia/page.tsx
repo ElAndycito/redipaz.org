@@ -1,3 +1,4 @@
+import { VideoEmbed } from '@/components/multimedia/video-embed'
 import { spotifyEmbeds, videoCategories, videos } from '@/lib/site-data'
 
 export const metadata = {
@@ -37,16 +38,7 @@ export default function MultimediaPage() {
                     key={video.id}
                     className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
                   >
-                    <div className="aspect-video">
-                      <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-                        title={video.title}
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        className="size-full"
-                      />
-                    </div>
+                    <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
                     <div className="flex flex-col gap-2 p-5">
                       <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
                         {video.title}

@@ -25,13 +25,20 @@ export function PublicationCard({ book }: { book: Book }) {
         </h3>
         <p className="text-sm text-muted-foreground">{book.author}</p>
 
-        <Link
-          href={book.downloadUrl}
-          className="mt-auto inline-flex w-fit items-center gap-1.5 pt-3 text-sm font-semibold text-primary hover:text-accent"
-        >
-          <Download className="size-4" />
-          Descargar
-        </Link>
+        {book.downloadUrl ? (
+          <Link
+            href={book.downloadUrl}
+            className="mt-auto inline-flex w-fit items-center gap-1.5 pt-3 text-sm font-semibold text-primary hover:text-accent"
+          >
+            <Download className="size-4" />
+            Descargar
+          </Link>
+        ) : (
+          <span className="mt-auto inline-flex w-fit items-center gap-1.5 pt-3 text-sm font-medium text-muted-foreground">
+            <Download className="size-4" />
+            Descarga disponible pronto
+          </span>
+        )}
       </div>
     </article>
   )

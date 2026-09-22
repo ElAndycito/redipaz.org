@@ -212,7 +212,7 @@ export type Book = {
   author: string
   year: number
   cover: string
-  downloadUrl: string
+  downloadUrl?: string
 }
 
 export const books: Book[] = [
@@ -222,7 +222,6 @@ export const books: Book[] = [
     author: 'Red Interuniversitaria por la Paz (Ed.)',
     year: 2025,
     cover: '/images/book-1.png',
-    downloadUrl: '#',
   },
   {
     id: 'b2',
@@ -230,7 +229,6 @@ export const books: Book[] = [
     author: 'M. Restrepo, J. Ossa (Comps.)',
     year: 2023,
     cover: '/images/book-2.png',
-    downloadUrl: '#',
   },
   {
     id: 'b3',
@@ -238,7 +236,6 @@ export const books: Book[] = [
     author: 'A. Herrera et al.',
     year: 2021,
     cover: '/images/book-3.png',
-    downloadUrl: '#',
   },
 ]
 
@@ -267,14 +264,14 @@ export type Partner = {
 }
 
 export const partners: Partner[] = [
-  { id: 'p1', name: 'Universidad Nacional', shortName: 'UNAL', country: 'Colombia', href: '#' },
-  { id: 'p2', name: 'Universidad de los Andes', shortName: 'UNIANDES', country: 'Colombia', href: '#' },
-  { id: 'p3', name: 'Universidad del Valle', shortName: 'UNIVALLE', country: 'Colombia', href: '#' },
-  { id: 'p4', name: 'Universidad de Antioquia', shortName: 'UDEA', country: 'Colombia', href: '#' },
-  { id: 'p5', name: 'Universidad Autónoma de México', shortName: 'UNAM', country: 'México', href: '#' },
-  { id: 'p6', name: 'Universidad de Buenos Aires', shortName: 'UBA', country: 'Argentina', href: '#' },
-  { id: 'p7', name: 'Universidad de Chile', shortName: 'UCHILE', country: 'Chile', href: '#' },
-  { id: 'p8', name: 'Universidad de São Paulo', shortName: 'USP', country: 'Brasil', href: '#' },
+  { id: 'p1', name: 'Universidad Nacional', shortName: 'UNAL', country: 'Colombia', href: 'https://unal.edu.co' },
+  { id: 'p2', name: 'Universidad de los Andes', shortName: 'UNIANDES', country: 'Colombia', href: 'https://uniandes.edu.co' },
+  { id: 'p3', name: 'Universidad del Valle', shortName: 'UNIVALLE', country: 'Colombia', href: 'https://www.univalle.edu.co' },
+  { id: 'p4', name: 'Universidad de Antioquia', shortName: 'UDEA', country: 'Colombia', href: 'https://www.udea.edu.co' },
+  { id: 'p5', name: 'Universidad Autónoma de México', shortName: 'UNAM', country: 'México', href: 'https://www.unam.mx' },
+  { id: 'p6', name: 'Universidad de Buenos Aires', shortName: 'UBA', country: 'Argentina', href: 'https://www.uba.ar' },
+  { id: 'p7', name: 'Universidad de Chile', shortName: 'UCHILE', country: 'Chile', href: 'https://uchile.cl' },
+  { id: 'p8', name: 'Universidad de São Paulo', shortName: 'USP', country: 'Brasil', href: 'https://www5.usp.br' },
 ]
 
 // -----------------------------------------------------------------------------
@@ -451,7 +448,7 @@ export type Article = {
   authors: string
   venue: string
   year: number
-  url: string
+  url?: string
 }
 
 export const articles: Article[] = [
@@ -461,7 +458,6 @@ export const articles: Article[] = [
     authors: 'Herrera, A.; Restrepo, M.',
     venue: 'Revista de Estudios de Paz, vol. 18',
     year: 2025,
-    url: '#',
   },
   {
     id: 'a2',
@@ -469,7 +465,6 @@ export const articles: Article[] = [
     authors: 'Ossa, J.; Cabrera, L.',
     venue: 'Cuadernos de Memoria y Sociedad, no. 12',
     year: 2024,
-    url: '#',
   },
   {
     id: 'a3',
@@ -477,7 +472,6 @@ export const articles: Article[] = [
     authors: 'Bustamante, R.; Quintero, D.',
     venue: 'Anuario Latinoamericano de Educación Superior',
     year: 2023,
-    url: '#',
   },
   {
     id: 'a4',
@@ -485,7 +479,6 @@ export const articles: Article[] = [
     authors: 'Red Interuniversitaria por la Paz',
     venue: 'Editorial REDIPAZ',
     year: 2022,
-    url: '#',
   },
   {
     id: 'a5',
@@ -493,7 +486,6 @@ export const articles: Article[] = [
     authors: 'Molina, S.; Sandoval, P.',
     venue: 'Revista Iberoamericana de Educación, vol. 64',
     year: 2021,
-    url: '#',
   },
 ]
 
@@ -597,20 +589,20 @@ export type Report = {
   title: string
   year: number
   fileSize: string
-  downloadUrl: string
+  downloadUrl?: string
 }
 
 export const annualReports: Report[] = [
-  { id: 'r2025', title: 'Informe de gestión 2025', year: 2025, fileSize: '4,2 MB', downloadUrl: '#' },
-  { id: 'r2024', title: 'Informe de gestión 2024', year: 2024, fileSize: '3,8 MB', downloadUrl: '#' },
-  { id: 'r2023', title: 'Informe de gestión 2023', year: 2023, fileSize: '3,5 MB', downloadUrl: '#' },
-  { id: 'r2022', title: 'Informe de gestión 2022', year: 2022, fileSize: '3,1 MB', downloadUrl: '#' },
-  { id: 'r2021', title: 'Informe de gestión 2021', year: 2021, fileSize: '2,9 MB', downloadUrl: '#' },
-  { id: 'r2020', title: 'Informe de gestión 2020', year: 2020, fileSize: '2,7 MB', downloadUrl: '#' },
-  { id: 'r2019', title: 'Informe de gestión 2019', year: 2019, fileSize: '2,4 MB', downloadUrl: '#' },
-  { id: 'r2018', title: 'Informe de gestión 2018', year: 2018, fileSize: '2,2 MB', downloadUrl: '#' },
-  { id: 'r2017', title: 'Informe de gestión 2017', year: 2017, fileSize: '1,9 MB', downloadUrl: '#' },
-  { id: 'r2016', title: 'Informe de gestión 2016', year: 2016, fileSize: '1,6 MB', downloadUrl: '#' },
+  { id: 'r2025', title: 'Informe de gestión 2025', year: 2025, fileSize: '4,2 MB' },
+  { id: 'r2024', title: 'Informe de gestión 2024', year: 2024, fileSize: '3,8 MB' },
+  { id: 'r2023', title: 'Informe de gestión 2023', year: 2023, fileSize: '3,5 MB' },
+  { id: 'r2022', title: 'Informe de gestión 2022', year: 2022, fileSize: '3,1 MB' },
+  { id: 'r2021', title: 'Informe de gestión 2021', year: 2021, fileSize: '2,9 MB' },
+  { id: 'r2020', title: 'Informe de gestión 2020', year: 2020, fileSize: '2,7 MB' },
+  { id: 'r2019', title: 'Informe de gestión 2019', year: 2019, fileSize: '2,4 MB' },
+  { id: 'r2018', title: 'Informe de gestión 2018', year: 2018, fileSize: '2,2 MB' },
+  { id: 'r2017', title: 'Informe de gestión 2017', year: 2017, fileSize: '1,9 MB' },
+  { id: 'r2016', title: 'Informe de gestión 2016', year: 2016, fileSize: '1,6 MB' },
 ]
 
 export const baseDocuments: Report[] = [
@@ -619,28 +611,24 @@ export const baseDocuments: Report[] = [
     title: 'Convenio marco fundacional de la red',
     year: 2016,
     fileSize: '1,1 MB',
-    downloadUrl: '#',
   },
   {
     id: 'd2',
     title: 'Estatutos y reglamento interno',
     year: 2017,
     fileSize: '860 KB',
-    downloadUrl: '#',
   },
   {
     id: 'd3',
     title: 'Convenio de cooperación académica interuniversitaria',
     year: 2019,
     fileSize: '980 KB',
-    downloadUrl: '#',
   },
   {
     id: 'd4',
     title: 'Política de acceso abierto y publicación',
     year: 2022,
     fileSize: '540 KB',
-    downloadUrl: '#',
   },
 ]
 
