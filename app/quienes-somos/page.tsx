@@ -1,5 +1,3 @@
-import { SiteNavbar } from '@/components/site-navbar'
-import { SiteFooter } from '@/components/site-footer'
 import { AboutIntro } from '@/components/about/about-intro'
 import { MissionVision } from '@/components/about/mission-vision'
 import { HistoryTimeline } from '@/components/about/history-timeline'
@@ -14,16 +12,12 @@ export const metadata = {
 
 export default function QuienesSomosPage() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteNavbar />
-      <main className="flex-1">
-        <AboutIntro />
-        <MissionVision />
-        <HistoryTimeline />
-        <ObjectivesSection />
-        <PartnersSection />
-      </main>
-      <SiteFooter />
-    </div>
+    <>
+      <AboutIntro />
+      <MissionVision />
+      <HistoryTimeline />
+      <ObjectivesSection />
+      <PartnersSection />
+    </>
   )
 }

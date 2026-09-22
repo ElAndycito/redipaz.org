@@ -11,7 +11,7 @@ export function HistoryTimeline() {
           description="Un recorrido por los años clave que han dado forma a la red y a su trabajo colaborativo."
         />
 
-        <ol className="mt-12 space-y-0 border-l border-border pl-6 sm:pl-8">
+        <ol className="mt-10 space-y-0 border-l border-border pl-6 sm:pl-8">
           {timeline.map((event) => (
             <li key={event.year} className="relative pb-10 last:pb-0">
               <span
