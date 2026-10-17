@@ -1,8 +1,13 @@
 import { PublicationCard } from '@/components/cards/publication-card'
 import { SectionHeading } from '@/components/section-heading'
-import { books } from '@/lib/site-data'
+import { getProduccion } from '@/lib/notion'
 
-export function PublicationsSection() {
+export async function PublicationsSection() {
+  const { books } = await getProduccion()
+  const recent = books.slice(0, 3)
+
+  if (recent.length === 0) return null
+
   return (
     <section className="bg-muted/40">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
@@ -14,7 +19,7 @@ export function PublicationsSection() {
         />
 
         <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3">
-          {books.map((book) => (
+          {recent.map((book) => (
             <PublicationCard key={book.id} book={book} />
           ))}
         </div>

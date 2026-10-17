@@ -1,5 +1,5 @@
 import { VideoEmbed } from '@/components/multimedia/video-embed'
-import { spotifyEmbeds, videoCategories, videos } from '@/lib/site-data'
+import { getMultimedia } from '@/lib/notion'
 
 export const metadata = {
   title: 'Multimedia — REDIPAZ',
@@ -7,7 +7,11 @@ export const metadata = {
     'Videos de cátedras, documentales y entrevistas, junto con los episodios del pódcast de la Red Interuniversitaria por la Paz.',
 }
 
-export default function MultimediaPage() {
+export default async function MultimediaPage() {
+  const { videos, spotifyEmbeds } = await getMultimedia()
+
+  const categories = [...new Set(videos.map((v) => v.category))]
+
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
@@ -24,9 +28,14 @@ export default function MultimediaPage() {
           </p>
         </div>
 
-        {videoCategories.map((category) => {
+        {categories.length === 0 && (
+          <p className="mt-14 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
+            Aún no hay videos publicados. Vuelve pronto.
+          </p>
+        )}
+
+        {categories.map((category) => {
           const categoryVideos = videos.filter((v) => v.category === category)
-          if (categoryVideos.length === 0) return null
           return (
             <div key={category} className="mt-14">
               <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -55,50 +64,52 @@ export default function MultimediaPage() {
         })}
       </section>
 
-      <section className="bg-muted/40">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <span className="text-sm font-semibold uppercase tracking-widest text-accent">
-              Pódcast
-            </span>
-            <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
-              Escucha REDIPAZ en Spotify
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
-              Conversaciones con investigadores, estudiantes y comunidades sobre
-              la construcción de paz desde la universidad.
-            </p>
-          </div>
+      {spotifyEmbeds.length > 0 && (
+        <section className="bg-muted/40">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+                Pódcast
+              </span>
+              <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
+                Escucha REDIPAZ en Spotify
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
+                Conversaciones con investigadores, estudiantes y comunidades sobre
+                la construcción de paz desde la universidad.
+              </p>
+            </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {spotifyEmbeds.map((episode) => (
-              <article
-                key={episode.id}
-                className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5"
-              >
-                <div>
-                  <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
-                    {episode.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">
-                    {episode.show}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {episode.description}
-                  </p>
-                </div>
-                <iframe
-                  src={`https://open.spotify.com/embed/episode/${episode.spotifyId}?utm_source=generator&theme=0`}
-                  title={`${episode.title} en Spotify`}
-                  loading="lazy"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  className="mt-auto h-40 w-full rounded-lg border-0"
-                />
-              </article>
-            ))}
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {spotifyEmbeds.map((episode) => (
+                <article
+                  key={episode.id}
+                  className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5"
+                >
+                  <div>
+                    <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
+                      {episode.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                      {episode.show}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {episode.description}
+                    </p>
+                  </div>
+                  <iframe
+                    src={`https://open.spotify.com/embed/episode/${episode.spotifyId}?utm_source=generator&theme=0`}
+                    title={`${episode.title} en Spotify`}
+                    loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    className="mt-auto h-40 w-full rounded-lg border-0"
+                  />
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   )
 }

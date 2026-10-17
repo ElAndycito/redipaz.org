@@ -2,10 +2,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, CalendarDays } from 'lucide-react'
-import { formatDate, newsItems, newsTypeLabels } from '@/lib/site-data'
+import { getNoticias } from '@/lib/notion'
+import { formatDate, newsTypeLabels } from '@/lib/site-data'
 
-export function generateStaticParams() {
-  return newsItems.map((item) => ({ slug: item.slug }))
+export async function generateStaticParams() {
+  const items = await getNoticias()
+  return items.map((item) => ({ slug: item.slug }))
 }
 
 export async function generateMetadata({
@@ -14,7 +16,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const item = newsItems.find((i) => i.slug === slug)
+  const items = await getNoticias()
+  const item = items.find((i) => i.slug === slug)
   if (!item) return { title: 'Noticia no encontrada — REDIPAZ' }
   return { title: `${item.title} — REDIPAZ`, description: item.excerpt }
 }
@@ -25,7 +28,8 @@ export default async function NewsDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const item = newsItems.find((i) => i.slug === slug)
+  const items = await getNoticias()
+  const item = items.find((i) => i.slug === slug)
   if (!item) notFound()
 
   return (
@@ -42,13 +46,17 @@ export default async function NewsDetailPage({
         <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold tracking-wide text-secondary-foreground">
           {newsTypeLabels[item.type]}
         </span>
-        <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold tracking-wide text-accent-foreground">
-          {item.category}
-        </span>
-        <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-          <CalendarDays className="size-4 text-accent" />
-          <time dateTime={item.date}>{formatDate(item.date)}</time>
-        </span>
+        {item.category && (
+          <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold tracking-wide text-accent-foreground">
+            {item.category}
+          </span>
+        )}
+        {item.date && (
+          <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+            <CalendarDays className="size-4 text-accent" />
+            <time dateTime={item.date}>{formatDate(item.date)}</time>
+          </span>
+        )}
       </div>
 
       <h1 className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-foreground text-balance sm:text-5xl">

@@ -23,9 +23,11 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
 
   const years = useMemo(
     () =>
-      [...new Set(items.map((item) => item.date.slice(0, 4)))].sort((a, b) =>
-        b.localeCompare(a),
-      ),
+      [
+        ...new Set(
+          items.map((item) => item.date.slice(0, 4)).filter((y) => y !== ''),
+        ),
+      ].sort((a, b) => b.localeCompare(a)),
     [items],
   )
 

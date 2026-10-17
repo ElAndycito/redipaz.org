@@ -1,5 +1,5 @@
 import { ProductionTabs } from '@/components/production/production-tabs'
-import { articles, books, talks } from '@/lib/site-data'
+import { getProduccion } from '@/lib/notion'
 
 export const metadata = {
   title: 'Producción Académica — REDIPAZ',
@@ -7,7 +7,8 @@ export const metadata = {
     'Libros, cátedras, ponencias, artículos y memorias producidos por la Red Interuniversitaria por la Paz y sus universidades aliadas.',
 }
 
-export default function ProduccionPage() {
+export default async function ProduccionPage() {
+  const { books, talks, articles } = await getProduccion()
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="max-w-2xl">

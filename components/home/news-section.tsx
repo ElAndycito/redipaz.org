@@ -1,9 +1,11 @@
 import { EventCard } from '@/components/cards/event-card'
 import { SectionHeading } from '@/components/section-heading'
-import { newsItems } from '@/lib/site-data'
+import { getNoticias } from '@/lib/notion'
 
-export function NewsSection() {
-  const items = newsItems.slice(0, 3)
+export async function NewsSection() {
+  const items = (await getNoticias()).slice(0, 3)
+
+  if (items.length === 0) return null
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">

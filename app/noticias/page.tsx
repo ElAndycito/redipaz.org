@@ -1,5 +1,5 @@
 import { NewsBrowser } from '@/components/news/news-browser'
-import { newsItems } from '@/lib/site-data'
+import { getNoticias } from '@/lib/notion'
 
 export const metadata = {
   title: 'Noticias y Eventos — REDIPAZ',
@@ -7,7 +7,8 @@ export const metadata = {
     'Cátedras, talleres, congresos y noticias de la Red Interuniversitaria por la Paz. Filtra por año y por tipo de actividad.',
 }
 
-export default function NoticiasPage() {
+export default async function NoticiasPage() {
+  const items = await getNoticias()
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="max-w-2xl">
@@ -24,7 +25,7 @@ export default function NoticiasPage() {
       </div>
 
       <div className="mt-12">
-        <NewsBrowser items={newsItems} />
+        <NewsBrowser items={items} />
       </div>
     </section>
   )

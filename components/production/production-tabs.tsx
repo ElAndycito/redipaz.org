@@ -67,15 +67,24 @@ export function ProductionTabs({
         ))}
       </div>
 
-      {active === 'libros' && (
-        <div role="tabpanel" className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3">
-          {books.map((book) => (
-            <PublicationCard key={book.id} book={book} />
-          ))}
-        </div>
-      )}
+      {active === 'libros' &&
+        (books.length > 0 ? (
+          <div role="tabpanel" className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3">
+            {books.map((book) => (
+              <PublicationCard key={book.id} book={book} />
+            ))}
+          </div>
+        ) : (
+          <p
+            role="tabpanel"
+            className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground"
+          >
+            Aún no hay libros publicados.
+          </p>
+        ))}
 
-      {active === 'catedras' && (
+      {active === 'catedras' &&
+        (talks.length > 0 ? (
         <div role="tabpanel">
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {visibleTalks.map((talk) => (
@@ -115,9 +124,17 @@ export function ProductionTabs({
             ariaLabel="Paginación de cátedras y ponencias"
           />
         </div>
-      )}
+        ) : (
+          <p
+            role="tabpanel"
+            className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground"
+          >
+            Aún no hay cátedras ni ponencias publicadas.
+          </p>
+        ))}
 
-      {active === 'articulos' && (
+      {active === 'articulos' &&
+        (articles.length > 0 ? (
         <div role="tabpanel">
           <div className="mt-10 flex flex-col gap-4">
             {visibleArticles.map((article) => (
@@ -159,7 +176,14 @@ export function ProductionTabs({
             ariaLabel="Paginación de artículos y memorias"
           />
         </div>
-      )}
+        ) : (
+          <p
+            role="tabpanel"
+            className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground"
+          >
+            Aún no hay artículos ni memorias publicados.
+          </p>
+        ))}
     </div>
   )
 }

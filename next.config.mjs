@@ -6,6 +6,12 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+    // Las imágenes de Notion pueden ser URLs externas (registros creados a
+    // mano). Next valida el host remoto incluso con unoptimized: true.
+    remotePatterns: [
+      { protocol: 'https', hostname: '**' },
+      { protocol: 'http', hostname: '**' },
+    ],
   },
 }
 

@@ -36,9 +36,13 @@ export function EventCard({ item }: { item: NewsItem }) {
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          <CalendarDays className="size-4 text-accent" />
-          <time dateTime={item.date}>{formatDate(item.date)}</time>
-          <span aria-hidden="true">·</span>
+          {item.date && (
+            <>
+              <CalendarDays className="size-4 text-accent" />
+              <time dateTime={item.date}>{formatDate(item.date)}</time>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
           <span>{item.category}</span>
         </div>
 

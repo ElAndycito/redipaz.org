@@ -635,7 +635,10 @@ export const baseDocuments: Report[] = [
 // -----------------------------------------------------------------------------
 
 export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('es-CO', {
+  if (!iso) return ''
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  return date.toLocaleDateString('es-CO', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
