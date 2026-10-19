@@ -261,17 +261,21 @@ export type Partner = {
   shortName: string
   country: string
   href: string
+  logo?: string
 }
 
+// Instituciones de la red según el sitio anterior (captura final de sept. 2026)
 export const partners: Partner[] = [
-  { id: 'p1', name: 'Universidad Nacional', shortName: 'UNAL', country: 'Colombia', href: 'https://unal.edu.co' },
-  { id: 'p2', name: 'Universidad de los Andes', shortName: 'UNIANDES', country: 'Colombia', href: 'https://uniandes.edu.co' },
-  { id: 'p3', name: 'Universidad del Valle', shortName: 'UNIVALLE', country: 'Colombia', href: 'https://www.univalle.edu.co' },
-  { id: 'p4', name: 'Universidad de Antioquia', shortName: 'UDEA', country: 'Colombia', href: 'https://www.udea.edu.co' },
-  { id: 'p5', name: 'Universidad Autónoma de México', shortName: 'UNAM', country: 'México', href: 'https://www.unam.mx' },
-  { id: 'p6', name: 'Universidad de Buenos Aires', shortName: 'UBA', country: 'Argentina', href: 'https://www.uba.ar' },
-  { id: 'p7', name: 'Universidad de Chile', shortName: 'UCHILE', country: 'Chile', href: 'https://uchile.cl' },
-  { id: 'p8', name: 'Universidad de São Paulo', shortName: 'USP', country: 'Brasil', href: 'https://www5.usp.br' },
+  { id: 'p1', name: 'Universidad Autónoma Latinoamericana', shortName: 'UNAULA', country: 'Colombia', href: 'https://www.unaula.edu.co', logo: '/images/aliados/unaula.jpg' },
+  { id: 'p2', name: 'Escuela Superior de Administración Pública', shortName: 'ESAP', country: 'Colombia', href: 'https://www.esap.edu.co', logo: '/images/aliados/esap.png' },
+  { id: 'p3', name: 'Corporación Universitaria de Sabaneta', shortName: 'UNISABANETA', country: 'Colombia', href: 'https://www.unisabaneta.edu.co', logo: '/images/aliados/unisabaneta.jpg' },
+  { id: 'p4', name: 'Corporación Unificada Nacional de Educación Superior', shortName: 'CUN', country: 'Colombia', href: 'https://cun.edu.co', logo: '/images/aliados/cun.png' },
+  { id: 'p5', name: 'Fundación Universitaria Claretiana', shortName: 'UNICLARETIANA', country: 'Colombia', href: 'https://uniclaretiana.edu.co', logo: '/images/aliados/uniclaretiana.jpg' },
+  { id: 'p6', name: 'Universidad de San Buenaventura — Medellín', shortName: 'USB', country: 'Colombia', href: 'https://www.usbmed.edu.co', logo: '/images/aliados/usb.jpg' },
+  { id: 'p7', name: 'Grupo de Investigación y Editorial Kavilando', shortName: 'KAVILANDO', country: 'Colombia', href: 'https://www.ojs.kavilando.org', logo: '/images/aliados/kavilando.png' },
+  { id: 'p8', name: 'Fundación Universitaria Católica del Norte', shortName: 'UCN', country: 'Colombia', href: 'https://ucn.edu.co', logo: '/images/aliados/ucn.png' },
+  { id: 'p9', name: 'Academia Superior de Artes', shortName: 'CORPOASA', country: 'Colombia', href: 'https://www.corpoasa.edu.co', logo: '/images/aliados/corpoasa.jpg' },
+  { id: 'p10', name: 'Universidad Católica de Oriente', shortName: 'UCO', country: 'Colombia', href: 'https://www.uco.edu.co', logo: '/images/aliados/uco.png' },
 ]
 
 // -----------------------------------------------------------------------------
