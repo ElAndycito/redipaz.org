@@ -569,7 +569,7 @@
     ]
   },
   {
-    "titulo": "Hablemos de Medellín  El territorio y el derecho a la ciudad",
+    "titulo": "Hablemos de Medellín El territorio y el derecho a la ciudad",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=cFVUf7GGu1o",
     "youtubeId": "cFVUf7GGu1o",
@@ -1037,37 +1037,40 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "(video en VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=1qxnNx-kcXQ",
     "youtubeId": "1qxnNx-kcXQ",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "_reportes/enlaces-externos.csv",
-    "seccionOrigen": "3. Produccion/3. BarrerasPsicosocialesParaLaPazYLaDemocracia/BarrerasPsicosocialesParaLaPazYLaDemocraciaMEDIA"
+    "seccionOrigen": "3. Produccion/3. BarrerasPsicosocialesParaLaPazYLaDemocracia/BarrerasPsicosocialesParaLaPazYLaDemocraciaMEDIA",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video sin identificar — Multimedia · VideosYRadioKavilandoMedia)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=c2AszWQGOSk",
     "youtubeId": "c2AszWQGOSk",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "_reportes/enlaces-externos.csv",
-    "seccionOrigen": "4. Multimedia/VideosYRadioKavilandoMedia"
+    "seccionOrigen": "4. Multimedia/VideosYRadioKavilandoMedia",
+    "tituloRecuperadoDe": "descriptor-seccion"
   },
   {
-    "titulo": null,
+    "titulo": "(video sin identificar — Eventos · 2019 · MEDIA)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=bhs17dnA7aY",
     "youtubeId": "bhs17dnA7aY",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "_reportes/enlaces-externos.csv",
-    "seccionOrigen": "5. Eventos/2019/MEDIA"
+    "seccionOrigen": "5. Eventos/2019/MEDIA",
+    "tituloRecuperadoDe": "descriptor-seccion"
   },
   {
-    "titulo": null,
+    "titulo": "Narrativas de los medios frente a los conflictos. Cátedra Internacional de Paz. 2020",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=-Y3xdsOZMh8",
     "youtubeId": "-Y3xdsOZMh8",
@@ -1082,7 +1085,8 @@
       "scrap-limpio/5. Eventos/2020/ENLACES/watch.html",
       "scrap-limpio/5. Eventos/Eventos (hay publicaciones de 2016-2)/index.html",
       "scrap-limpio/6. Noticias Paz/ENLACES/index(1).html"
-    ]
+    ],
+    "tituloRecuperadoDe": "wayback-youtube"
   },
   {
     "titulo": "Situación económica de Colombia. Retos para un gobierno alternativo 2022 - 2026 (3/8)",
@@ -1139,17 +1143,18 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "#HayFuturoSiHayVerdad - Hacia la NO repetición. Retos para un gobierno alternativo 2022-2026 (2/8)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=XS7TmB6dTxw",
     "youtubeId": "XS7TmB6dTxw",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "_reportes/enlaces-externos.csv",
-    "seccionOrigen": "5. Eventos/2022/MEDIA"
+    "seccionOrigen": "5. Eventos/2022/MEDIA",
+    "tituloRecuperadoDe": "wayback-youtube"
   },
   {
-    "titulo": null,
+    "titulo": "(video sin identificar — Eventos · 2023 · MEDIA)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=AZAbEjEBVcE",
     "youtubeId": "AZAbEjEBVcE",
@@ -1159,7 +1164,8 @@
     "seccionOrigen": "5. Eventos/2023/MEDIA",
     "otrasFuentes": [
       "scrap-limpio/5. Eventos/2023/ENLACES/watch(7).html"
-    ]
+    ],
+    "tituloRecuperadoDe": "descriptor-seccion"
   },
   {
     "titulo": "Pacífico colombiano: retos para una Paz Territorial.",
@@ -1176,7 +1182,7 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "Crisis Civilizatoria y Batalla Comunicacional. Entrevista a Fernando Buen Abad",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=e6khv8huOXk",
     "youtubeId": "e6khv8huOXk",
@@ -1186,7 +1192,8 @@
     "seccionOrigen": "5. Eventos/2023/MEDIA",
     "otrasFuentes": [
       "scrap-limpio/5. Eventos/2023/ENLACES/watch(32).html"
-    ]
+    ],
+    "tituloRecuperadoDe": "wayback-youtube"
   },
   {
     "titulo": "¿Cómo habitamos las y los docentes el espacio escolar presente?",
@@ -1724,7 +1731,7 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "Clasificación de los conflictos armados. Criterios y actualidad. Colombia",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=hUnf-aso7Sg",
     "youtubeId": "hUnf-aso7Sg",
@@ -1734,7 +1741,8 @@
     "seccionOrigen": "5. Eventos/2023/MEDIA",
     "otrasFuentes": [
       "scrap-limpio/5. Eventos/2023/ENLACES/watch(8).html"
-    ]
+    ],
+    "tituloRecuperadoDe": "wayback-youtube"
   },
   {
     "titulo": "Rentas ilegales y apuestas de transformación. Ciclo Paz Urbana y Paz Total (2/5)",
@@ -1753,7 +1761,7 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "Asesinato de defensores de DDHH. Informe Front Line Defenders",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=ZPBIwzLVv_M",
     "youtubeId": "ZPBIwzLVv_M",
@@ -1763,17 +1771,19 @@
     "seccionOrigen": "5. Eventos/2023/MEDIA",
     "otrasFuentes": [
       "scrap-limpio/5. Eventos/2023/ENLACES/watch(30).html"
-    ]
+    ],
+    "tituloRecuperadoDe": "wayback-youtube"
   },
   {
-    "titulo": null,
+    "titulo": "(video sin identificar — Eventos · 2025 · MEDIA)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=tnU0x8sLyUs",
     "youtubeId": "tnU0x8sLyUs",
     "descripcion": null,
     "estado": "desconocido",
     "archivoFuente": "_reportes/enlaces-externos.csv",
-    "seccionOrigen": "5. Eventos/2025/MEDIA"
+    "seccionOrigen": "5. Eventos/2025/MEDIA",
+    "tituloRecuperadoDe": "descriptor-seccion"
   },
   {
     "titulo": "“Nuestra América de José Martí Lo que todos los latinoamericanos deben conocer”",
@@ -2283,14 +2293,15 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "(video sin identificar — Inicio · InicioEnlaces)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=D-6QGRR38m0",
     "youtubeId": "D-6QGRR38m0",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/1. Inicio/InicioEnlaces/watch(205).html",
-    "seccionOrigen": "1. Inicio/InicioEnlaces"
+    "seccionOrigen": "1. Inicio/InicioEnlaces",
+    "tituloRecuperadoDe": "descriptor-seccion"
   },
   {
     "titulo": "Violencias y resistencias. Machuca. Colombia.",
@@ -2308,14 +2319,15 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "Reforma a la Salud al debate. 2023",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=EBhJJJbodoA",
     "youtubeId": "EBhJJJbodoA",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/1. Inicio/InicioEnlaces/watch(224).html",
-    "seccionOrigen": "1. Inicio/InicioEnlaces"
+    "seccionOrigen": "1. Inicio/InicioEnlaces",
+    "tituloRecuperadoDe": "wayback-youtube"
   },
   {
     "titulo": "¡LOS PUEBLOS JUZGAN AL IMPERIO! Tribunal de Conciencia vs. Trump",
@@ -2574,7 +2586,7 @@
     "seccionOrigen": "embebido en artículo (El interés privado no puede superponerse al interés general. -Segundo Informe Sala de Crisis Social Hidroituango-)"
   },
   {
-    "titulo": "Al Kalor de un Tinto: ¿Neocolonialismo Verde?  La misma tragedia pero de otro color",
+    "titulo": "Al Kalor de un Tinto: ¿Neocolonialismo Verde? La misma tragedia pero de otro color",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=AUmalydWfgA",
     "youtubeId": "AUmalydWfgA",
@@ -2721,7 +2733,7 @@
     "seccionOrigen": "embebido en artículo ((Invitación) Encuentro Internacional de Paz Urbana Medellín y Valle de Aburrá)"
   },
   {
-    "titulo": "CORRUPCIÓN. Colombia y  el orden institucionalizado del mal. (2/3)",
+    "titulo": "CORRUPCIÓN. Colombia y el orden institucionalizado del mal. (2/3)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=fLo4ohTlMJ0",
     "youtubeId": "fLo4ohTlMJ0",
@@ -3104,34 +3116,37 @@
     "seccionOrigen": "4. Multimedia/VideosYRadioKavilandoENLACES"
   },
   {
-    "titulo": null,
+    "titulo": "Criminalización de la pobreza en Medellín. Aproximaciones. (ver video)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=4TCIN8O78Yw",
     "youtubeId": "4TCIN8O78Yw",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2017/ENLACES/watch(1).html",
-    "seccionOrigen": "5. Eventos/2017/ENLACES"
+    "seccionOrigen": "5. Eventos/2017/ENLACES",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Estado social de derechos vs Estado Comunitario. (ver video)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=Wob3xiRqz0I",
     "youtubeId": "Wob3xiRqz0I",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2017/ENLACES/watch(2).html",
-    "seccionOrigen": "5. Eventos/2017/ENLACES"
+    "seccionOrigen": "5. Eventos/2017/ENLACES",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Economía política y de guerra en Colombia. (ver video)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=ntrnnnlAJDs",
     "youtubeId": "ntrnnnlAJDs",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2017/ENLACES/watch.html",
-    "seccionOrigen": "5. Eventos/2017/ENLACES"
+    "seccionOrigen": "5. Eventos/2017/ENLACES",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
     "titulo": "Rios de Hierro, el flujo de armas de EEUU a Centro América.",
@@ -3154,44 +3169,48 @@
     "seccionOrigen": "6. Noticias Paz/ENLACES"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=zEtNY7V-Ows",
     "youtubeId": "zEtNY7V-Ows",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6237-informe-de-sala-de-crisis-ante-comision-accidental-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=ZQksWYI2zQU",
     "youtubeId": "ZQksWYI2zQU",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6237-informe-de-sala-de-crisis-ante-comision-accidental-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=XUB1oQB4jBM",
     "youtubeId": "XUB1oQB4jBM",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6237-informe-de-sala-de-crisis-ante-comision-accidental-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Informe de Sala de Crisis ante Comisión Accidental. Hidroituango.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en (Libro) Víctimas del desarrollo en Medellín. Progreso y Moradores en disputa.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=d_smZxcoATQ",
     "youtubeId": "d_smZxcoATQ",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/1. Inicio/InicioEnlaces/6763-libro-victimas-del-desarrollo-en-medellin-progreso-y-moradores-en-disputa(1).html",
-    "seccionOrigen": "embebido en artículo ((Libro) Víctimas del desarrollo en Medellín. Progreso y Moradores en disputa.)"
+    "seccionOrigen": "embebido en artículo ((Libro) Víctimas del desarrollo en Medellín. Progreso y Moradores en disputa.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
     "titulo": "Hablemos del Consejo Municipal de Paz, Convivencia y Reconciliación en Medellín",
@@ -3204,44 +3223,48 @@
     "seccionOrigen": "embebido en artículo (Los horizontes de la paz en Medellín: CONPAZ al debate.)"
   },
   {
-    "titulo": null,
+    "titulo": "(video en VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=fxZRurG-q3U",
     "youtubeId": "fxZRurG-q3U",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/7212-vi-congreso-redipaz-paz-participacion-y-desarrollo-sujetos-que-participan-inciden-y-transforman-3-y-4-de-octubre-medellin.html",
-    "seccionOrigen": "embebido en artículo (VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)"
+    "seccionOrigen": "embebido en artículo (VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=cqLZdguXRnY",
     "youtubeId": "cqLZdguXRnY",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/7212-vi-congreso-redipaz-paz-participacion-y-desarrollo-sujetos-que-participan-inciden-y-transforman-3-y-4-de-octubre-medellin.html",
-    "seccionOrigen": "embebido en artículo (VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)"
+    "seccionOrigen": "embebido en artículo (VI Congreso REDIPAZ. \"Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman\". 3 y 4 de octubre. Medellín)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman*.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=uUHpQNj379Y",
     "youtubeId": "uUHpQNj379Y",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/7252-paz-participacion-y-desarrollo-sujetos-que-participan-inciden-y-transforman.html",
-    "seccionOrigen": "embebido en artículo (Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman*.)"
+    "seccionOrigen": "embebido en artículo (Paz, Participación y Desarrollo: Sujetos que participan, inciden y transforman*.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Circuito Económico Solidario Local, Medellín. Retos y perspectivas. (memoria))",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=gxa9XsQmXRs",
     "youtubeId": "gxa9XsQmXRs",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/7294-circuito-economico-solidario-local-medellin-retos-y-perspectivas-memoria.html",
-    "seccionOrigen": "embebido en artículo (Circuito Económico Solidario Local, Medellín. Retos y perspectivas. (memoria))"
+    "seccionOrigen": "embebido en artículo (Circuito Económico Solidario Local, Medellín. Retos y perspectivas. (memoria))",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
     "titulo": "Mesa3 Culturas y pedagogías para la paz. I Encuentro Nacional de Semilleros de Investigación REDIPAZ",
@@ -3345,44 +3368,48 @@
     "seccionOrigen": "embebido en artículo (Jóvenes de todo el país presentaron sus trabajos en el I Encuentro Nacional de Semilleros: Aporte de juventudes a la construcción de Paz.)"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Se instala la Mesa Minero Energética Colombia.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=KljOxOyJ1Hk",
     "youtubeId": "KljOxOyJ1Hk",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2016-2/ENLACES/4789-se-instala-la-mesa-minero-energetica-colombia.html",
-    "seccionOrigen": "embebido en artículo (Se instala la Mesa Minero Energética Colombia.)"
+    "seccionOrigen": "embebido en artículo (Se instala la Mesa Minero Energética Colombia.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Invitación: Lanzamiento Documental, \"Huellas en el Rio\". Septiembre 17 Medellìn.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=feZfbsg3L8k",
     "youtubeId": "feZfbsg3L8k",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2016-2/ENLACES/4812-lanzamiento-documental-huellas-en-el-rio",
-    "seccionOrigen": "embebido en artículo (Invitación: Lanzamiento Documental, \"Huellas en el Rio\". Septiembre 17 Medellìn.)"
+    "seccionOrigen": "embebido en artículo (Invitación: Lanzamiento Documental, \"Huellas en el Rio\". Septiembre 17 Medellìn.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Memorias del Conversatorio: \"Aprendizajes de los procesos de des-movilización en la voz de sus protagonistas \")",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=8gKwS9hIfck",
     "youtubeId": "8gKwS9hIfck",
     "descripcion": null,
     "estado": "desconocido",
     "archivoFuente": "scrap-limpio/5. Eventos/2017/ENLACES/5734-memorias-del-conversatorio-aprendizajes-de-los-procesos-de-des-movilizacion-en-la-voz-de-sus-protagonistas.html",
-    "seccionOrigen": "embebido en artículo (Memorias del Conversatorio: \"Aprendizajes de los procesos de des-movilización en la voz de sus protagonistas \")"
+    "seccionOrigen": "embebido en artículo (Memorias del Conversatorio: \"Aprendizajes de los procesos de des-movilización en la voz de sus protagonistas \")",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Memorias del Conversatorio: \"Aprendizajes de los procesos de des-movilización en la voz de sus protagonistas \")",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=TulQ7dBpyh0",
     "youtubeId": "TulQ7dBpyh0",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2017/ENLACES/5734-memorias-del-conversatorio-aprendizajes-de-los-procesos-de-des-movilizacion-en-la-voz-de-sus-protagonistas.html",
-    "seccionOrigen": "embebido en artículo (Memorias del Conversatorio: \"Aprendizajes de los procesos de des-movilización en la voz de sus protagonistas \")"
+    "seccionOrigen": "embebido en artículo (Memorias del Conversatorio: \"Aprendizajes de los procesos de des-movilización en la voz de sus protagonistas \")",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
     "titulo": "Trabajadores de la mina Nechí realizaron plantón por los derechos de los empleados",
@@ -3395,134 +3422,147 @@
     "seccionOrigen": "embebido en artículo (Argos, Sparta Mineral y Estado: Respondan por los derechos vulnerados de los trabajadores del Carbón. Amagá (Antioquia))"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Memorias. Foro Planeación participativa para el desarrollo local: ¿Una promesa incumplida?)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=Y0lH6GgcTB0",
     "youtubeId": "Y0lH6GgcTB0",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6024-planeacion-participativa-para-el-desarrollo-local-una-promesa-incumplida.html",
-    "seccionOrigen": "embebido en artículo (Memorias. Foro Planeación participativa para el desarrollo local: ¿Una promesa incumplida?)"
+    "seccionOrigen": "embebido en artículo (Memorias. Foro Planeación participativa para el desarrollo local: ¿Una promesa incumplida?)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Memorias. Foro Planeación participativa para el desarrollo local: ¿Una promesa incumplida?)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=wOmt7p31SOg",
     "youtubeId": "wOmt7p31SOg",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6024-planeacion-participativa-para-el-desarrollo-local-una-promesa-incumplida.html",
-    "seccionOrigen": "embebido en artículo (Memorias. Foro Planeación participativa para el desarrollo local: ¿Una promesa incumplida?)"
+    "seccionOrigen": "embebido en artículo (Memorias. Foro Planeación participativa para el desarrollo local: ¿Una promesa incumplida?)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Conversatorio. Mujeres construyendo verdad y justicia. Caso comuna 13. Medellín.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=FztZNH721_8",
     "youtubeId": "FztZNH721_8",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6069-conversatorio-mujeres-construyendo-verdad-y-justicia-caso-comuna-13-medellin.html",
-    "seccionOrigen": "embebido en artículo (Conversatorio. Mujeres construyendo verdad y justicia. Caso comuna 13. Medellín.)"
+    "seccionOrigen": "embebido en artículo (Conversatorio. Mujeres construyendo verdad y justicia. Caso comuna 13. Medellín.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en 2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=Tn1sJWF0SzE",
     "youtubeId": "Tn1sJWF0SzE",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6133-2do-foro-comunitario-por-el-agua-y-los-territorios-rurales-en-barbosa-antioquia-15-de-abril-de-2018.html",
-    "seccionOrigen": "embebido en artículo (2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)"
+    "seccionOrigen": "embebido en artículo (2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en 2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=eRYbNM2ZbyQ",
     "youtubeId": "eRYbNM2ZbyQ",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6133-2do-foro-comunitario-por-el-agua-y-los-territorios-rurales-en-barbosa-antioquia-15-de-abril-de-2018.html",
-    "seccionOrigen": "embebido en artículo (2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)"
+    "seccionOrigen": "embebido en artículo (2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en 2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=tuhoyl3akPE",
     "youtubeId": "tuhoyl3akPE",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6133-2do-foro-comunitario-por-el-agua-y-los-territorios-rurales-en-barbosa-antioquia-15-de-abril-de-2018.html",
-    "seccionOrigen": "embebido en artículo (2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)"
+    "seccionOrigen": "embebido en artículo (2do Foro comunitario: por el agua y los territorios rurales en Barbosa, Antioquia. 15 de abril de 2018)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "Damnificados padecen Hambre por Culpa de Hidroituango",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=8Eqrumn9OL4",
     "youtubeId": "8Eqrumn9OL4",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6192-critica-la-situacion-de-las-comunidades-afectadas-por-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Damnificados por Hidroituango en Cáceres exigen atención con enfoque diferencial",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=Fyxrey-fWk8",
     "youtubeId": "Fyxrey-fWk8",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6192-critica-la-situacion-de-las-comunidades-afectadas-por-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Damnificados por Hidroituango denuncian falta de atención adecuada",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=6ryLqbmGtUU",
     "youtubeId": "6ryLqbmGtUU",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6192-critica-la-situacion-de-las-comunidades-afectadas-por-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Nuestra empresa era el Río, pero Hidroituango nos la acabó",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=G7pJkQ6agZ8",
     "youtubeId": "G7pJkQ6agZ8",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6192-critica-la-situacion-de-las-comunidades-afectadas-por-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Denuncian condiciones infrahumanas en Albergue a damnificados por Hidroituango en Cáceres",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=T9DXoYh8GiI",
     "youtubeId": "T9DXoYh8GiI",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6192-critica-la-situacion-de-las-comunidades-afectadas-por-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "Así son los \"albergues\" para damnificados por Hidroituango en Cáceres",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=0bZ81YRvkw0",
     "youtubeId": "0bZ81YRvkw0",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6192-critica-la-situacion-de-las-comunidades-afectadas-por-hidroituango.html",
-    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)"
+    "seccionOrigen": "embebido en artículo (Crítica la situación de las comunidades afectadas por Hidroituango.)",
+    "tituloRecuperadoDe": "ancla-id"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Debate de control político proyecto Hidroituango, Medellín.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=ct8fgbjwnCg",
     "youtubeId": "ct8fgbjwnCg",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6323-debate-de-control-politico-proyecto-hidroituango-medellin.html",
-    "seccionOrigen": "embebido en artículo (Debate de control político proyecto Hidroituango, Medellín.)"
+    "seccionOrigen": "embebido en artículo (Debate de control político proyecto Hidroituango, Medellín.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
     "titulo": "Hidroituango El Debate Del Amor - Alfonso Insuasty, Abogado, MG en Pensamiento Latinoamericano",
@@ -3535,114 +3575,125 @@
     "seccionOrigen": "embebido en artículo (El interés privado no puede superponerse al interés general. -Segundo Informe Sala de Crisis Social Hidroituango-)"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=ozPPHOcBRyw",
     "youtubeId": "ozPPHOcBRyw",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6477-acuerdo-de-paz-en-colombia-una-oportunidad-perdida.html",
-    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)"
+    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=8T9GYxGw39E",
     "youtubeId": "8T9GYxGw39E",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6477-acuerdo-de-paz-en-colombia-una-oportunidad-perdida.html",
-    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)"
+    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=tc7etcyFkXs",
     "youtubeId": "tc7etcyFkXs",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6477-acuerdo-de-paz-en-colombia-una-oportunidad-perdida.html",
-    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)"
+    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=ecUayYDTG1k",
     "youtubeId": "ecUayYDTG1k",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2018/ENLACES/6477-acuerdo-de-paz-en-colombia-una-oportunidad-perdida.html",
-    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)"
+    "seccionOrigen": "embebido en artículo (Acuerdo de Paz en Colombia: ¿una oportunidad perdida?.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Alerta por constantes combates entre el ELN y el Ejército, cerca al Casco Urbano. Mico Ahumado (Sur de Bolivar))",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=O5wrbDuUNmA",
     "youtubeId": "O5wrbDuUNmA",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/6721-alerta-por-constantes-combates-entre-el-eln-y-el-ejercito-cerca-al-casco-urbano-mico-ahumando-sur-de-bolivar.html",
-    "seccionOrigen": "embebido en artículo (Alerta por constantes combates entre el ELN y el Ejército, cerca al Casco Urbano. Mico Ahumado (Sur de Bolivar))"
+    "seccionOrigen": "embebido en artículo (Alerta por constantes combates entre el ELN y el Ejército, cerca al Casco Urbano. Mico Ahumado (Sur de Bolivar))",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Que el \"desarrollo\" no siga perjudicándonos. Medellín)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=qUyBIhHmShs",
     "youtubeId": "qUyBIhHmShs",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/7342-que-el-desarrollo-no-siga-perjudicandonos-medellin.html",
-    "seccionOrigen": "embebido en artículo (Que el \"desarrollo\" no siga perjudicándonos. Medellín)"
+    "seccionOrigen": "embebido en artículo (Que el \"desarrollo\" no siga perjudicándonos. Medellín)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Que el \"desarrollo\" no siga perjudicándonos. Medellín)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=_5b6TcC0578",
     "youtubeId": "_5b6TcC0578",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2019/ENLACES/7342-que-el-desarrollo-no-siga-perjudicandonos-medellin.html",
-    "seccionOrigen": "embebido en artículo (Que el \"desarrollo\" no siga perjudicándonos. Medellín)"
+    "seccionOrigen": "embebido en artículo (Que el \"desarrollo\" no siga perjudicándonos. Medellín)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Genocidio carcelario en Colombia. Rueda de prensa.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=qYQQOojt3mE",
     "youtubeId": "qYQQOojt3mE",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2020/ENLACES/7687-genocidio-carcelario-en-colombia-rueda-de-prensa.html",
-    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)"
+    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Genocidio carcelario en Colombia. Rueda de prensa.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=FsHe1jjXbG4",
     "youtubeId": "FsHe1jjXbG4",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2020/ENLACES/7687-genocidio-carcelario-en-colombia-rueda-de-prensa.html",
-    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)"
+    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Genocidio carcelario en Colombia. Rueda de prensa.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=3rUYlHZ8faw",
     "youtubeId": "3rUYlHZ8faw",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2020/ENLACES/7687-genocidio-carcelario-en-colombia-rueda-de-prensa.html",
-    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)"
+    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en Genocidio carcelario en Colombia. Rueda de prensa.)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=IwZPf60Sjvc",
     "youtubeId": "IwZPf60Sjvc",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/5. Eventos/2020/ENLACES/7687-genocidio-carcelario-en-colombia-rueda-de-prensa.html",
-    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)"
+    "seccionOrigen": "embebido en artículo (Genocidio carcelario en Colombia. Rueda de prensa.)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
     "titulo": "*Invitación: Aire y Medio Ambiente. Ciclo Despojo y Defensa del Territorio Urbano.*",
@@ -3771,7 +3822,7 @@
     ]
   },
   {
-    "titulo": "Bancos Acumulación y Crimen  Catedra Internacional de Paz  2021",
+    "titulo": "Bancos Acumulación y Crimen Catedra Internacional de Paz 2021",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=9Df71LFseKU",
     "youtubeId": "9Df71LFseKU",
@@ -3885,7 +3936,7 @@
     "seccionOrigen": "embebido en artículo (Docentes construyen Paz Territorial en la Escuela. Colombia.)"
   },
   {
-    "titulo": "Estallido social y poder constituyente  Colombia y Chile  Cátedra Internacional de Paz 2021",
+    "titulo": "Estallido social y poder constituyente Colombia y Chile Cátedra Internacional de Paz 2021",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=N0eVeskJg9A",
     "youtubeId": "N0eVeskJg9A",
@@ -3962,7 +4013,7 @@
     ]
   },
   {
-    "titulo": "Mayo Freiriano  Ciclo Pensamientos Incómodos América Latina",
+    "titulo": "Mayo Freiriano Ciclo Pensamientos Incómodos América Latina",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=eWafUnI9mWU",
     "youtubeId": "eWafUnI9mWU",
@@ -4045,33 +4096,36 @@
     ]
   },
   {
-    "titulo": null,
+    "titulo": "(video en Palabras de instalación del Comandante Timoleón Jiménez en la X Conferencia Nacional Guerrillera)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=F7p6j0TCQ7g",
     "youtubeId": "F7p6j0TCQ7g",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/6. Noticias Paz/ENLACES/4834-palabras-de-instalacion-del-comandante-timoleon-jimenez-en-la-x-conferencia-nacional-guerrillera.html",
-    "seccionOrigen": "embebido en artículo (Palabras de instalación del Comandante Timoleón Jiménez en la X Conferencia Nacional Guerrillera)"
+    "seccionOrigen": "embebido en artículo (Palabras de instalación del Comandante Timoleón Jiménez en la X Conferencia Nacional Guerrillera)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en ¿Qué está pasando en Caucasia - Antioquia? a propósito de la Paz Territorial)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=heKGA3oBuy0",
     "youtubeId": "heKGA3oBuy0",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/6. Noticias Paz/ENLACES/4860-que-esta-pasando-en-caucasia-antioquia-a-proposito-de-la-paz-territorial.html",
-    "seccionOrigen": "embebido en artículo (¿Qué está pasando en Caucasia - Antioquia? a propósito de la Paz Territorial)"
+    "seccionOrigen": "embebido en artículo (¿Qué está pasando en Caucasia - Antioquia? a propósito de la Paz Territorial)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   },
   {
-    "titulo": null,
+    "titulo": "(video en El presidente de Colombia Juan Manuel Santos gana el premio Nobel de la Paz 2016)",
     "tipo": "youtube",
     "url": "https://www.youtube.com/watch?v=SlFws2NcuCE",
     "youtubeId": "SlFws2NcuCE",
     "descripcion": null,
     "estado": "roto",
     "archivoFuente": "scrap-limpio/6. Noticias Paz/ENLACES/4891-el-presidente-de-colombia-juan-manuel-santos-gana-el-premio-nobel-de-la-paz-2016.html",
-    "seccionOrigen": "embebido en artículo (El presidente de Colombia Juan Manuel Santos gana el premio Nobel de la Paz 2016)"
+    "seccionOrigen": "embebido en artículo (El presidente de Colombia Juan Manuel Santos gana el premio Nobel de la Paz 2016)",
+    "tituloRecuperadoDe": "pagina-que-lo-embedeaba"
   }
 ]
