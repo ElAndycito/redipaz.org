@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
@@ -10,17 +11,14 @@ import { cn } from '@/lib/utils'
 function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label={`${siteInfo.name} inicio`}>
-      <span className="flex size-9 items-center justify-center rounded-md bg-primary font-serif text-sm font-bold text-primary-foreground">
-        RP
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-serif text-lg font-bold tracking-tight text-foreground">
-          {siteInfo.name}
-        </span>
-        <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-          Red por la Paz
-        </span>
-      </span>
+      <Image
+        src="/images/logo-redipaz.png"
+        alt={siteInfo.fullName}
+        width={250}
+        height={187}
+        className="h-12 w-auto"
+        priority
+      />
     </Link>
   )
 }

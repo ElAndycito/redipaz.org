@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { navLinks, siteInfo } from '@/lib/site-data'
@@ -21,10 +22,15 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="lg:col-span-1">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-md bg-accent font-serif text-sm font-bold text-accent-foreground">
-              RP
+            <span className="flex items-center justify-center rounded-md bg-background p-1.5">
+              <Image
+                src="/images/logo-redipaz.png"
+                alt={siteInfo.fullName}
+                width={250}
+                height={187}
+                className="h-10 w-auto"
+              />
             </span>
-            <span className="font-serif text-lg font-bold">{siteInfo.name}</span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">
             {siteInfo.fullName}. {siteInfo.mission}

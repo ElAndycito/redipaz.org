@@ -8,8 +8,8 @@ export function Hero() {
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-redipaz.png"
-          alt="Encuentro académico de la Red Interuniversitaria por la Paz"
+          src="/images/hero-redipaz.jpg"
+          alt="Auditorio lleno durante el XIV Congreso Latinoamericano de Investigación para la Paz (CLAIP)"
           fill
           priority
           sizes="100vw"
