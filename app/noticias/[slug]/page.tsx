@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, CalendarDays } from 'lucide-react'
@@ -63,16 +62,14 @@ export default async function NewsDetailPage({
         {item.title}
       </h1>
 
-      <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-xl border border-border">
-        <Image
-          src={item.image || '/placeholder.svg'}
-          alt={item.title}
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 768px"
-          className="object-cover"
-        />
-      </div>
+      {/* La invitación se muestra completa (sin recorte): cartel vertical u
+          horizontal, siempre entera y limitada a 85vh de alto. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={item.image || '/placeholder.svg'}
+        alt={item.title}
+        className="mx-auto mt-10 block h-auto max-h-[85vh] w-auto max-w-full rounded-xl border border-border bg-card object-contain"
+      />
 
       <p className="mt-10 text-lg leading-relaxed text-muted-foreground text-pretty">
         {item.excerpt}
