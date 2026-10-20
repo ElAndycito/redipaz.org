@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, BookOpen, FileText, Mic } from 'lucide-react'
+import { ArrowUpRight, BookOpen, FileText, Mic, Search } from 'lucide-react'
 import { PublicationCard } from '@/components/cards/publication-card'
 import { Pagination } from '@/components/pagination'
 import type { Article, Book, Talk } from '@/lib/site-data'
@@ -30,12 +30,28 @@ export function ProductionTabs({
   const [active, setActive] = useState<TabId>('libros')
   const [talksPage, setTalksPage] = useState(1)
   const [articlesPage, setArticlesPage] = useState(1)
+  const [articleQuery, setArticleQuery] = useState('')
 
   const talksPageCount = Math.max(1, Math.ceil(talks.length / PAGE_SIZE))
   const visibleTalks = talks.slice((talksPage - 1) * PAGE_SIZE, talksPage * PAGE_SIZE)
 
-  const articlesPageCount = Math.max(1, Math.ceil(articles.length / PAGE_SIZE))
-  const visibleArticles = articles.slice(
+  const normalize = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase()
+
+  const query = normalize(articleQuery.trim())
+  const filteredArticles = query
+    ? articles.filter((article) =>
+        normalize(
+          `${article.title} ${article.authors} ${article.venue} ${article.year}`,
+        ).includes(query),
+      )
+    : articles
+
+  const articlesPageCount = Math.max(1, Math.ceil(filteredArticles.length / PAGE_SIZE))
+  const visibleArticles = filteredArticles.slice(
     (articlesPage - 1) * PAGE_SIZE,
     articlesPage * PAGE_SIZE,
   )
@@ -136,7 +152,27 @@ export function ProductionTabs({
       {active === 'articulos' &&
         (articles.length > 0 ? (
         <div role="tabpanel">
-          <div className="mt-10 flex flex-col gap-4">
+          <div className="relative mt-8 max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={articleQuery}
+              onChange={(event) => {
+                setArticleQuery(event.target.value)
+                setArticlesPage(1)
+              }}
+              placeholder="Buscar por título, autor o publicación…"
+              aria-label="Buscar artículos y memorias"
+              className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+            />
+          </div>
+          {filteredArticles.length === 0 ? (
+            <p className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
+              No se encontraron artículos ni memorias para «{articleQuery.trim()}».
+            </p>
+          ) : (
+          <>
+          <div className="mt-8 flex flex-col gap-4">
             {visibleArticles.map((article) => (
               <article
                 key={article.id}
@@ -175,6 +211,8 @@ export function ProductionTabs({
             onPageChange={setArticlesPage}
             ariaLabel="Paginación de artículos y memorias"
           />
+          </>
+          )}
         </div>
         ) : (
           <p
