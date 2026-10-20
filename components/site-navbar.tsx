@@ -16,7 +16,7 @@ function Logo() {
         alt={siteInfo.fullName}
         width={250}
         height={187}
-        className="h-12 w-auto"
+        className="h-14 w-auto"
         priority
       />
     </Link>
@@ -43,7 +43,7 @@ export function SiteNavbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Logo />
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -78,7 +78,7 @@ export function SiteNavbar() {
       {/* Mobile menu */}
       <div
         className={cn(
-          'fixed inset-x-0 top-16 z-40 origin-top border-b border-border bg-background transition-all lg:hidden',
+          'fixed inset-x-0 top-20 z-40 origin-top border-b border-border bg-background transition-all lg:hidden',
           open
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0',

@@ -28,7 +28,7 @@ export function SiteFooter() {
                 alt={siteInfo.fullName}
                 width={250}
                 height={187}
-                className="h-10 w-auto"
+                className="h-14 w-auto"
               />
             </span>
           </div>
