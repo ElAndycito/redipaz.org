@@ -276,6 +276,11 @@ export const partners: Partner[] = [
   { id: 'p8', name: 'Fundación Universitaria Católica del Norte', shortName: 'UCN', country: 'Colombia', href: 'https://ucn.edu.co', logo: '/images/aliados/ucn.png' },
   { id: 'p9', name: 'Academia Superior de Artes', shortName: 'CORPOASA', country: 'Colombia', href: 'https://www.corpoasa.edu.co', logo: '/images/aliados/corpoasa.jpg' },
   { id: 'p10', name: 'Universidad Católica de Oriente', shortName: 'UCO', country: 'Colombia', href: 'https://www.uco.edu.co', logo: '/images/aliados/uco.png' },
+  { id: 'p11', name: 'Instituto Tecnológico Metropolitano', shortName: 'ITM', country: 'Colombia', href: 'https://www.itm.edu.co', logo: '/images/aliados/itm.png' },
+  { id: 'p12', name: 'Corporación Universitaria Minuto de Dios', shortName: 'UNIMINUTO', country: 'Colombia', href: 'https://www.uniminuto.edu', logo: '/images/aliados/uniminuto.png' },
+  { id: 'p13', name: 'Universidad Cooperativa de Colombia', shortName: 'UCC', country: 'Colombia', href: 'https://www.ucc.edu.co', logo: '/images/aliados/ucc.png' },
+  { id: 'p14', name: 'Corporación Universitaria Remington', shortName: 'UNIREMINGTON', country: 'Colombia', href: 'https://www.uniremington.edu.co', logo: '/images/aliados/uniremington.png' },
+  { id: 'p15', name: 'Universidad Pontificia Bolivariana', shortName: 'UPB', country: 'Colombia', href: 'https://www.upb.edu.co', logo: '/images/aliados/upb.png' },
 ]
 
 // -----------------------------------------------------------------------------
