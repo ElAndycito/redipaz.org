@@ -1,4 +1,4 @@
-import { VideoEmbed } from '@/components/multimedia/video-embed'
+import { VideoBrowser } from '@/components/multimedia/video-browser'
 import { getMultimedia } from '@/lib/notion'
 
 export const metadata = {
@@ -9,8 +9,6 @@ export const metadata = {
 
 export default async function MultimediaPage() {
   const { videos, spotifyEmbeds } = await getMultimedia()
-
-  const categories = [...new Set(videos.map((v) => v.category))]
 
   return (
     <>
@@ -28,40 +26,7 @@ export default async function MultimediaPage() {
           </p>
         </div>
 
-        {categories.length === 0 && (
-          <p className="mt-14 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
-            Aún no hay videos publicados. Vuelve pronto.
-          </p>
-        )}
-
-        {categories.map((category) => {
-          const categoryVideos = videos.filter((v) => v.category === category)
-          return (
-            <div key={category} className="mt-14">
-              <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                {category}
-              </h2>
-              <div className="mt-8 grid gap-6 md:grid-cols-2">
-                {categoryVideos.map((video) => (
-                  <article
-                    key={video.id}
-                    className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
-                  >
-                    <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
-                    <div className="flex flex-col gap-2 p-5">
-                      <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
-                        {video.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-muted-foreground">
-                        {video.description}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )
-        })}
+        <VideoBrowser videos={videos} />
       </section>
 
       {spotifyEmbeds.length > 0 && (
