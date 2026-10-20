@@ -26,14 +26,14 @@ export const siteInfo = {
   fullName: 'Red Interuniversitaria por la Paz',
   mission:
     'Articulamos profesores y estudiantes de universidades de América Latina para construir conocimiento sobre paz, memoria histórica y reconciliación.',
-  email: 'contacto@redipaz.org',
-  phone: '+57 (1) 000 0000',
-  address: 'Bogotá, Colombia',
+  email: 'redipazcolombia@gmail.com',
+  phone: '+57 305 4784787',
+  address: 'Medellín, Colombia',
   social: {
-    twitter: 'https://twitter.com',
-    facebook: 'https://facebook.com',
+    twitter: 'https://x.com/RedipazColombia',
+    facebook: 'https://www.facebook.com/share/1D3F3ZoyMG/',
     instagram: 'https://instagram.com',
-    youtube: 'https://youtube.com',
+    youtube: 'https://youtube.com/@redinteruniversitariaporla735?si=T4W_VfHCjCWx_aY0',
   },
 }
 
