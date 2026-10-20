@@ -378,7 +378,7 @@ export const objectives: Objective[] = [
     id: 'o6',
     title: 'Dialogar',
     description:
-      'Crear espacios de encuentro entre la academia, las víctimas y los actores del territorio para la reconciliación.',
+      'Crear espacios de encuentro entre distintos actores de los territorios para la reconsiliación y construcción de una cultura de paz.',
   },
 ]
 
