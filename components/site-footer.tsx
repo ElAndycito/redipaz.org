@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from '@/components/social-icons'
 import { navLinks, siteInfo } from '@/lib/site-data'
 import {
   FacebookIcon,
@@ -103,23 +104,25 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {siteInfo.name}. Todos los derechos reservados.
           </p>
-          <p>
+          <p className="inline-flex items-center gap-1.5">
             Sitio diseñado y desarrollado por{' '}
             <a
               href="https://www.linkedin.com/in/andr%C3%A9s-d%C3%ADaz-ab509423a"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-primary-foreground/80 transition-colors hover:text-accent"
+              className="inline-flex items-center gap-1 font-semibold text-primary-foreground/80 transition-colors hover:text-accent"
             >
+              <LinkedinIcon className="size-3.5" />
               Andrés Díaz
             </a>
-            {' · '}
+            <span aria-hidden="true">·</span>
             <a
               href="https://github.com/ElAndycito"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-primary-foreground"
+              className="inline-flex items-center gap-1 transition-colors hover:text-primary-foreground"
             >
+              <GithubIcon className="size-3.5" />
               GitHub
             </a>
           </p>
