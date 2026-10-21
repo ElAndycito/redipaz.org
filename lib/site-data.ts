@@ -247,10 +247,10 @@ export type Stat = {
 }
 
 export const stats: Stat[] = [
-  { value: '12', label: 'Años de trayectoria' },
-  { value: '140+', label: 'Eventos académicos' },
-  { value: '38', label: 'Publicaciones' },
-  { value: '17', label: 'Universidades aliadas' },
+  { value: '29', label: 'Años de trayectoria' },
+  { value: '120+', label: 'Eventos académicos' },
+  { value: '90+', label: 'Publicaciones' },
+  { value: '15', label: 'Universidades aliadas' },
 ]
 
 // -----------------------------------------------------------------------------
