@@ -103,6 +103,26 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {siteInfo.name}. Todos los derechos reservados.
           </p>
+          <p>
+            Sitio diseñado y desarrollado por{' '}
+            <a
+              href="https://www.linkedin.com/in/andr%C3%A9s-d%C3%ADaz-ab509423a"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-foreground/80 transition-colors hover:text-accent"
+            >
+              Andrés Díaz
+            </a>
+            {' · '}
+            <a
+              href="https://github.com/ElAndycito"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-primary-foreground"
+            >
+              GitHub
+            </a>
+          </p>
           <p>{siteInfo.fullName}</p>
         </div>
       </div>
