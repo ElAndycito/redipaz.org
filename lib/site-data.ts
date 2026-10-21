@@ -311,22 +311,22 @@ export type TimelineEvent = {
 
 export const timeline: TimelineEvent[] = [
   {
+    year: '1997',
+    title: 'Nace REDUNIPAZ',
+    description:
+      'Académicos y directivos de distintas universidades del país impulsan la creación de la Red Universitaria por la Paz (REDUNIPAZ), como espacio de articulación del trabajo académico en torno a la paz. \n\nEntre las instituciones vinculadas a esta iniciativa se encontraban la Universidad Nacional de Colombia, la Universidad del Valle, la Pontificia Universidad Javeriana, la Universidad de Caldas, la Universidad del Cauca, la Universidad Cooperativa de Colombia y la Universidad de Antioquia, entre otras.',
+  },
+  {
+    year: '2014',
+    title: 'Articulación por nodos regionales',
+    description:
+      'Después del VII Congreso Regional de REDUNIPAZ, realizado en 2014, se impulsa una organización mediante nodos regionales y temáticos, con el propósito de facilitar la comunicación, identificar puntos de encuentro y desarrollar planes de acción conjuntos. \n\nEn este proceso se encontraba el Nodo Antioquia-Chocó, desde el cual se promovía el trabajo articulado entre universidades y actores sociales de la región.',
+  },
+  {
     year: '2016',
-    title: 'Fundación de la red',
+    title: 'El camino hacia REDIPAZ',
     description:
-      'Cinco universidades colombianas firman el acuerdo fundacional para articular sus grupos de investigación en estudios de paz.',
-  },
-  {
-    year: '2018',
-    title: 'Primer congreso internacional',
-    description:
-      'Se realiza el primer congreso regional con la participación de instituciones de México, Argentina y Chile.',
-  },
-  {
-    year: '2020',
-    title: 'Semilleros de investigación',
-    description:
-      'Nacen los semilleros estudiantiles y la red adopta un modelo de trabajo virtual que amplía su alcance a toda América Latina.',
+      'Ante los cambios organizativos de REDUNIPAZ y la formalización de una corporación con personería jurídica, integrantes del Nodo Antioquia-Chocó reafirmaron su decisión de continuar como un proceso vinculado directamente a las universidades, sin constituirse en una organización independiente o alternativa a ellas.\n\nEn julio de 2016, durante una asamblea general del nodo, se decidió adoptar el nombre de Red Interuniversitaria por la Paz (REDIPAZ), con el propósito de dar continuidad al trabajo regional y nacional desde la articulación universitaria.',
   },
   {
     year: '2022',
@@ -335,10 +335,16 @@ export const timeline: TimelineEvent[] = [
       'Se lanza el repositorio de acceso abierto que reúne publicaciones, tesis y recursos pedagógicos de todos los nodos.',
   },
   {
-    year: '2025',
+    year: '2026',
     title: 'Consolidación regional',
     description:
-      'La red supera las 17 universidades aliadas y consolida sus líneas de memoria histórica, pedagogía y reconciliación.',
+      'La red supera las 15 universidades aliadas y consolida sus líneas de memoria histórica, pedagogía y reconciliación.',
+  },
+    {
+    year: 'Actualidad',
+    title: 'Un compromiso que continúa',
+    description:
+      'Desde entonces, el proceso se orienta a fortalecer los vínculos entre grupos de investigación, instituciones de educación superior, comunidades y organizaciones sociales y populares.\n\nSu trabajo busca acompañar procesos de formación, investigación y fortalecimiento organizativo, especialmente con organizaciones indígenas, afrodescendientes y campesinas, en relación con la defensa de los territorios, la educación popular y la recuperación y articulación de diversos saberes.',
   },
 ]
 

@@ -8,7 +8,7 @@ export function HistoryTimeline() {
         <SectionHeading
           eyebrow="Trayectoria"
           title="Nuestra historia"
-          description="Un recorrido por los años clave que han dado forma a la red y a su trabajo colaborativo."
+          description="REDIPAZ tiene sus antecedentes en la Red Universitaria por la Paz (REDUNIPAZ), creada en 1997 por iniciativa de académicos y directivos de distintas universidades colombianas, con el propósito de visibilizar y proyectar los aportes de la academia a la construcción de paz."
         />
 
         <ol className="mt-10 space-y-0 border-l border-border pl-6 sm:pl-8">
@@ -24,7 +24,7 @@ export function HistoryTimeline() {
               <h3 className="mt-1 font-serif text-xl font-semibold text-foreground">
                 {event.title}
               </h3>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty">
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty whitespace-pre-line text-justify">
                 {event.description}
               </p>
             </li>
