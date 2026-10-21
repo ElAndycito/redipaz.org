@@ -12,7 +12,7 @@ export function MissionVision() {
           <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground">
             {mission.title}
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground text-pretty">
+          <p className="text-base leading-relaxed text-muted-foreground text-pretty whitespace-pre-line text-justify">
             {mission.body}
           </p>
         </article>
@@ -24,7 +24,7 @@ export function MissionVision() {
           <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground">
             {vision.title}
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground text-pretty">
+          <p className="text-base leading-relaxed text-muted-foreground text-pretty whitespace-pre-line text-justify">
             {vision.body}
           </p>
         </article>

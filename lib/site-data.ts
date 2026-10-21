@@ -290,17 +290,17 @@ export const partners: Partner[] = [
 export const aboutIntro = {
   eyebrow: 'Quiénes somos',
   title: 'Una red latinoamericana al servicio de la paz',
-  lead: 'La Red Interuniversitaria por la Paz reúne a comunidades académicas comprometidas con la investigación, la enseñanza y la incidencia social en torno a la construcción de paz, la memoria histórica y la reconciliación.',
+  lead: 'La Red Interuniversitaria por la Paz (REDIPAZ-Colombia) es un proceso de articulación académica que reúne a docentes, estudiantes, investigadores, universidades y organizaciones sociales y populares comprometidas con la construcción de paz y la justicia social en Colombia. \n\nDesde el trabajo conjunto entre las universidades y las comunidades, promovemos el diálogo de saberes, la investigación y la cooperación para acompañar procesos organizativos y contribuir a la defensa de los territorios. \n\nNuestro compromiso es construir espacios de encuentro entre la academia y la sociedad, reconociendo la diversidad de conocimientos y experiencias que aportan a la construcción de una paz con justicia social.',
 }
 
 export const mission = {
   title: 'Nuestra misión',
-  body: 'Articular a profesores, estudiantes e instituciones de educación superior de América Latina para producir y difundir conocimiento riguroso sobre paz, memoria y derechos humanos, fortaleciendo el diálogo entre la universidad, las comunidades y los territorios.',
+  body: 'Articular el trabajo de grupos de investigación, docentes, estudiantes, instituciones de educación superior y organizaciones sociales y populares para contribuir a la construcción de paz con justicia social en Colombia. \n\nA través de la investigación, la educación popular, el diálogo de saberes y el trabajo colaborativo, buscamos acompañar procesos comunitarios y organizativos, fortalecer sus capacidades y aportar a la defensa de los territorios.',
 }
 
 export const vision = {
   title: 'Nuestra visión',
-  body: 'Ser en 2030 la principal red universitaria de la región en estudios de paz, reconocida por su producción académica, su formación de nuevas generaciones de investigadores y su capacidad de incidir en políticas públicas orientadas a la reconciliación.',
+  body: 'Consolidar un proceso de articulación entre universidades, comunidades y organizaciones sociales y populares que contribuya a la construcción de paz con justicia social, al fortalecimiento de los procesos organizativos y a la generación de conocimientos comprometidos con las realidades de los territorios.',
 }
 
 export type TimelineEvent = {
