@@ -16,5 +16,9 @@ node_modules
 
 # Limpieza del scrapeo de Weebly
 scrap-limpio/
-# export estático
+# export estï¿½tico
 /out/
+
+#AI agent instruction files
+CLAUDE.md
+AGENTS.md
