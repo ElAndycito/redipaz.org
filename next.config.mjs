@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Sitio 100% estático: genera la carpeta `out/` para Cloudflare Pages.
+  output: 'export',
   allowedDevOrigins: ['192.168.101.8'],
   typescript: {
     ignoreBuildErrors: true,

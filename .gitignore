@@ -16,3 +16,5 @@ node_modules
 
 # Limpieza del scrapeo de Weebly
 scrap-limpio/
+# export estático
+/out/
