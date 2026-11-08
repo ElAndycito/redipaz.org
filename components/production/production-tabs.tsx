@@ -102,7 +102,14 @@ export function ProductionTabs({
       {active === 'catedras' &&
         (talks.length > 0 ? (
         <div role="tabpanel">
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <Pagination
+            page={talksPage}
+            pageCount={talksPageCount}
+            onPageChange={setTalksPage}
+            ariaLabel="Paginación de cátedras y ponencias"
+            className="mt-8"
+          />
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             {visibleTalks.map((talk) => (
               <article
                 key={talk.id}
@@ -133,12 +140,6 @@ export function ProductionTabs({
               </article>
             ))}
           </div>
-          <Pagination
-            page={talksPage}
-            pageCount={talksPageCount}
-            onPageChange={setTalksPage}
-            ariaLabel="Paginación de cátedras y ponencias"
-          />
         </div>
         ) : (
           <p
@@ -172,6 +173,13 @@ export function ProductionTabs({
             </p>
           ) : (
           <>
+          <Pagination
+            page={articlesPage}
+            pageCount={articlesPageCount}
+            onPageChange={setArticlesPage}
+            ariaLabel="Paginación de artículos y memorias"
+            className="mt-8"
+          />
           <div className="mt-8 flex flex-col gap-4">
             {visibleArticles.map((article) => (
               <article
@@ -182,7 +190,7 @@ export function ProductionTabs({
                   <FileText className="size-6" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-serif text-base leading-snug text-foreground text-balance">
+                  <h3 className="break-words font-serif text-base leading-snug text-foreground text-balance">
                     {article.title}
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
@@ -205,12 +213,6 @@ export function ProductionTabs({
               </article>
             ))}
           </div>
-          <Pagination
-            page={articlesPage}
-            pageCount={articlesPageCount}
-            onPageChange={setArticlesPage}
-            ariaLabel="Paginación de artículos y memorias"
-          />
           </>
           )}
         </div>

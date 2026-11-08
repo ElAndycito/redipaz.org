@@ -17,9 +17,14 @@ export function DocumentCard({ document }: { document: DocumentItem }) {
       </span>
 
       <div className="min-w-0 flex-1">
-        <h3 className="truncate font-medium text-foreground">{document.title}</h3>
+        <h3 className="line-clamp-2 break-words font-medium text-foreground">
+          {document.title}
+        </h3>
         <p className="text-xs text-muted-foreground">
-          PDF · {document.fileSize} · {document.year}
+          {/* Sin tamaño ('—') ni año (0) en Notion, mejor no mostrarlos. */}
+          {['PDF', document.fileSize !== '—' && document.fileSize, document.year > 0 && document.year]
+            .filter(Boolean)
+            .join(' · ')}
         </p>
       </div>
 

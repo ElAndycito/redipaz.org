@@ -62,7 +62,7 @@ export function RepositoryBrowser({
             No se encontraron informes para «{query.trim()}».
           </p>
         ) : (
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
             {reports.map((report) => (
               <DocumentCard key={report.id} document={report} />
             ))}
@@ -87,7 +87,7 @@ export function RepositoryBrowser({
               No se encontraron documentos para «{query.trim()}».
             </p>
           ) : (
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
               {documents.map((document) => (
                 <DocumentCard key={document.id} document={document} />
               ))}

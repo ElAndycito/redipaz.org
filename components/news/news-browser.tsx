@@ -89,8 +89,16 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
         </label>
       </div>
 
+      <Pagination
+        page={currentPage}
+        pageCount={pageCount}
+        onPageChange={setPage}
+        ariaLabel="Paginación de noticias"
+        className="mt-8"
+      />
+
       {visible.length > 0 ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((item) => (
             <EventCard key={item.id} item={item} />
           ))}
@@ -103,13 +111,6 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
           </p>
         </div>
       )}
-
-      <Pagination
-        page={currentPage}
-        pageCount={pageCount}
-        onPageChange={setPage}
-        ariaLabel="Paginación de noticias"
-      />
     </div>
   )
 }
