@@ -50,6 +50,7 @@ async function handleContact(request, env) {
   try {
     await env.CONTACT_EMAIL.send({
       from: { email: 'formulario@redipaz.org', name: 'Formulario REDIPAZ' },
+      to: 'redipazcolombia@gmail.com',
       replyTo: { email, name },
       subject: `Mensaje de ${name} desde redipaz.org`,
       text: `Nombre: ${name}\nCorreo: ${email}\n\n${message}\n`,
