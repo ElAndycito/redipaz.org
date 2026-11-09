@@ -71,9 +71,20 @@ export default async function NewsDetailPage({
         className="mx-auto mt-10 block h-auto max-h-[85vh] w-auto max-w-full rounded-xl border border-border bg-card object-contain"
       />
 
-      <p className="mt-10 text-lg leading-relaxed text-muted-foreground text-pretty">
-        {item.excerpt}
-      </p>
+      <div lang="es" className="mt-10 space-y-5">
+        {item.excerpt
+          .split(/\n+/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean)
+          .map((paragraph, i) => (
+            <p
+              key={i}
+              className="text-lg leading-relaxed text-muted-foreground text-justify hyphens-auto"
+            >
+              {paragraph}
+            </p>
+          ))}
+      </div>
     </article>
   )
 }
