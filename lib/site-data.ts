@@ -651,11 +651,14 @@ export const baseDocuments: Report[] = [
 
 export function formatDate(iso: string): string {
   if (!iso) return ''
-  const date = new Date(iso)
+  // Se formatea el día tal como está en Notion, en UTC: si no, el servidor y el
+  // navegador (UTC-5 en Colombia) muestran fechas distintas.
+  const date = new Date(`${iso.slice(0, 10)}T00:00:00Z`)
   if (Number.isNaN(date.getTime())) return ''
   return date.toLocaleDateString('es-CO', {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
+    timeZone: 'UTC',
   })
 }
