@@ -1,0 +1,10 @@
+{
+  "name": "redipaz-rebuild-cron",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "triggers": {
+    // En UTC. En Colombia: medianoche, 6 a. m., 12 p. m. y 6 p. m.
+    "crons": ["0 5,11,17,23 * * *"]
+  }
+}

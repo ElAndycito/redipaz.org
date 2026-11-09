@@ -3,7 +3,9 @@
 // Server-only module: it reads NOTION_TOKEN and the database IDs from the
 // environment and must only be imported from server components / route
 // handlers. If credentials are missing or a query fails, it falls back to the
-// sample data in lib/site-data.ts so the build never breaks.
+// sample data in lib/site-data.ts during local development. In CI builds it
+// throws instead, so a Notion outage keeps the last good deployment online
+// rather than publishing sample data.
 // -----------------------------------------------------------------------------
 
 import { Client, isFullPage } from '@notionhq/client'
@@ -36,6 +38,8 @@ const DB_IDS = {
 } as const
 
 type DbKey = keyof typeof DB_IDS
+
+const REQUIRE_NOTION = Boolean(process.env.CI || process.env.WORKERS_CI)
 
 let client: Client | null = null
 const warned = new Set<string>()
@@ -362,6 +366,9 @@ async function withFallback<T>(
   const notion = getClient()
   const databaseId = DB_IDS[dbKey]
   if (!notion || !databaseId) {
+    if (REQUIRE_NOTION) {
+      throw new Error(`[notion] Falta NOTION_TOKEN o el ID de la base «${dbKey}».`)
+    }
     if (notion) {
       warnOnce(
         `db-${dbKey}`,
@@ -374,6 +381,9 @@ async function withFallback<T>(
     const pages = await queryAllPages(notion, databaseId, sorts)
     return fetcher(pages)
   } catch (error) {
+    if (REQUIRE_NOTION) {
+      throw new Error(`[notion] No se pudo consultar la base «${dbKey}».`, { cause: error })
+    }
     warnOnce(
       `error-${dbKey}`,
       `No se pudo consultar la base «${dbKey}» (${error instanceof Error ? error.message : String(error)}); se usa el contenido de muestra.`,
