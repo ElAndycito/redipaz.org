@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { CheckCircle2, Send } from 'lucide-react'
+import { siteInfo } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 type Errors = {
@@ -32,7 +33,7 @@ const inputClass =
 export function ContactForm() {
   const [values, setValues] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -40,11 +41,18 @@ export function ContactForm() {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
+    const website = new FormData(e.currentTarget).get('website')
     setStatus('sending')
-    // Simulated submit — replace with a POST to an API route or external
-    // service (e.g. Notion) when the backend is ready.
-    await new Promise((resolve) => setTimeout(resolve, 800))
-    setStatus('sent')
+    try {
+      const response = await fetch('/api/contacto', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...values, website }),
+      })
+      setStatus(response.ok ? 'sent' : 'error')
+    } catch {
+      setStatus('error')
+    }
   }
 
   if (status === 'sent') {
@@ -77,8 +85,16 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
+      className="relative flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
     >
+      {/* Campo trampa para bots: las personas no lo ven. */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>
+          Sitio web
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <div className="flex flex-col gap-1.5">
         <label htmlFor="name" className="text-sm font-medium text-foreground">
           Nombre completo
@@ -146,6 +162,17 @@ export function ContactForm() {
           </p>
         )}
       </div>
+
+      {status === 'error' && (
+        <p role="alert" className="text-sm text-destructive">
+          No pudimos enviar tu mensaje. Inténtalo de nuevo en un momento o
+          escríbenos a{' '}
+          <a href={`mailto:${siteInfo.email}`} className="font-medium underline">
+            {siteInfo.email}
+          </a>
+          .
+        </p>
+      )}
 
       <button
         type="submit"
