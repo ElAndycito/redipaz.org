@@ -2,22 +2,16 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Con muchas páginas mostramos solo la primera, la última y las vecinas de la
-// actual (1 … 4 5 6 … 47) para que la barra quepa en pantallas de móvil.
+// actual (1 … 4 5 6 … 47) para que la barra quepa en pantallas de móvil. Siempre
+// son 7 casillas: así la barra no cambia de ancho y las flechas no se mueven.
 function pageItems(page: number, pageCount: number): (number | 'gap')[] {
   if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1)
 
-  const shown = [...new Set([1, page - 1, page, page + 1, pageCount])]
-    .filter((n) => n >= 1 && n <= pageCount)
-    .sort((a, b) => a - b)
-
-  const items: (number | 'gap')[] = []
-  shown.forEach((n, i) => {
-    const prev = shown[i - 1]
-    if (prev !== undefined && n - prev === 2) items.push(prev + 1)
-    else if (prev !== undefined && n - prev > 2) items.push('gap')
-    items.push(n)
-  })
-  return items
+  if (page <= 4) return [1, 2, 3, 4, 5, 'gap', pageCount]
+  if (page >= pageCount - 3) {
+    return [1, 'gap', pageCount - 4, pageCount - 3, pageCount - 2, pageCount - 1, pageCount]
+  }
+  return [1, 'gap', page - 1, page, page + 1, 'gap', pageCount]
 }
 
 const buttonBase =
