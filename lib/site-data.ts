@@ -281,6 +281,8 @@ export const partners: Partner[] = [
   { id: 'p13', name: 'Universidad Cooperativa de Colombia', shortName: 'UCC', country: 'Colombia', href: 'https://www.ucc.edu.co', logo: '/images/aliados/ucc.png' },
   { id: 'p14', name: 'Corporación Universitaria Remington', shortName: 'UNIREMINGTON', country: 'Colombia', href: 'https://www.uniremington.edu.co', logo: '/images/aliados/uniremington.png' },
   { id: 'p15', name: 'Universidad Pontificia Bolivariana', shortName: 'UPB', country: 'Colombia', href: 'https://www.upb.edu.co', logo: '/images/aliados/upb.png' },
+  { id: 'p16', name: 'Universidad Pedagógica Nacional', shortName: 'UPN', country: 'Colombia', href: 'https://www.upn.edu.co', logo: '/images/aliados/upn.png' },
+  { id: 'p17', name: 'Politécnico Colombiano Jaime Isaza Cadavid', shortName: 'Politécnico JIC', country: 'Colombia', href: 'https://www.politecnicojic.edu.co', logo: '/images/aliados/politecnicojic.png' },
 ]
 
 // -----------------------------------------------------------------------------
