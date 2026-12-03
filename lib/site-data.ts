@@ -399,66 +399,6 @@ export const objectives: Objective[] = [
 // PRODUCCIÓN ACADÉMICA
 // -----------------------------------------------------------------------------
 
-export type Talk = {
-  id: string
-  title: string
-  speakers: string
-  event: string
-  year: number
-  kind: 'Cátedra' | 'Ponencia'
-}
-
-export const talks: Talk[] = [
-  {
-    id: 't1',
-    title: 'Memoria histórica y territorio: aprendizajes del suroccidente colombiano',
-    speakers: 'M. Restrepo, J. Ossa',
-    event: 'Cátedra abierta REDIPAZ',
-    year: 2025,
-    kind: 'Cátedra',
-  },
-  {
-    id: 't2',
-    title: 'Pedagogías de la reconciliación en la educación superior',
-    speakers: 'A. Herrera',
-    event: 'Congreso internacional REDIPAZ',
-    year: 2024,
-    kind: 'Ponencia',
-  },
-  {
-    id: 't3',
-    title: 'Archivos orales y reconstrucción del tejido social',
-    speakers: 'L. Cabrera, P. Sandoval',
-    event: 'Seminario de memoria y derechos humanos',
-    year: 2024,
-    kind: 'Ponencia',
-  },
-  {
-    id: 't4',
-    title: 'La universidad frente al conflicto: lecciones latinoamericanas',
-    speakers: 'R. Bustamante',
-    event: 'Cátedra abierta REDIPAZ',
-    year: 2023,
-    kind: 'Cátedra',
-  },
-  {
-    id: 't5',
-    title: 'Semilleros de investigación como escenarios de construcción de paz',
-    speakers: 'Equipo de semilleros REDIPAZ',
-    event: 'Encuentro de semilleros',
-    year: 2023,
-    kind: 'Ponencia',
-  },
-  {
-    id: 't6',
-    title: 'Paz territorial y participación comunitaria',
-    speakers: 'D. Quintero, S. Molina',
-    event: 'Foro regional de paz territorial',
-    year: 2022,
-    kind: 'Ponencia',
-  },
-]
-
 export type Article = {
   id: string
   title: string

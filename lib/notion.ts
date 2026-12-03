@@ -17,7 +17,6 @@ import {
   books as mockBooks,
   newsItems as mockNewsItems,
   spotifyEmbeds as mockSpotifyEmbeds,
-  talks as mockTalks,
   videos as mockVideos,
   type Article,
   type Book,
@@ -25,7 +24,6 @@ import {
   type NewsType,
   type Report,
   type SpotifyEmbed,
-  type Talk,
   type Video,
 } from '@/lib/site-data'
 
@@ -216,11 +214,9 @@ function toNewsItems(pages: PageObjectResponse[]): NewsItem[] {
 
 function toProduction(pages: PageObjectResponse[]): {
   books: Book[]
-  talks: Talk[]
   articles: Article[]
 } {
   const books: Book[] = []
-  const talks: Talk[] = []
   const articles: Article[] = []
 
   for (const page of pages) {
@@ -232,16 +228,7 @@ function toProduction(pages: PageObjectResponse[]): {
     const publicadoEn = readRichText(props, 'Publicado en')
     const enlace = readUrl(props, 'Enlace')
 
-    if (tipo === 'Cátedra' || tipo === 'Ponencia') {
-      talks.push({
-        id: page.id,
-        title,
-        speakers: autores,
-        event: publicadoEn,
-        year,
-        kind: tipo,
-      })
-    } else if (tipo === 'Libro' || tipo === 'Revista') {
+    if (tipo === 'Libro' || tipo === 'Revista') {
       books.push({
         id: page.id,
         title,
@@ -265,10 +252,9 @@ function toProduction(pages: PageObjectResponse[]): {
 
   const byYearDesc = <T extends { year: number }>(a: T, b: T) => b.year - a.year
   books.sort(byYearDesc)
-  talks.sort(byYearDesc)
   articles.sort(byYearDesc)
 
-  return { books, talks, articles }
+  return { books, articles }
 }
 
 function parseYoutubeId(url: string): string {
@@ -402,13 +388,13 @@ export function getNoticias(): Promise<NewsItem[]> {
   return noticiasPromise
 }
 
-type Production = { books: Book[]; talks: Talk[]; articles: Article[] }
+type Production = { books: Book[]; articles: Article[] }
 let produccionPromise: Promise<Production> | null = null
 export function getProduccion(): Promise<Production> {
   if (!produccionPromise) {
     produccionPromise = withFallback(
       'produccion',
-      { books: mockBooks, talks: mockTalks, articles: mockArticles },
+      { books: mockBooks, articles: mockArticles },
       toProduction,
       [{ property: 'Año', direction: 'descending' }],
     )
