@@ -14,6 +14,10 @@ function PartnerCardContent({ partner }: { partner: Partner }) {
         <img
           src={partner.logo}
           alt={`Logo de ${partner.name}`}
+          // La sección queda lejos del inicio de la página: los logos se
+          // descargan cuando el visitante se acerca a ella.
+          loading="lazy"
+          decoding="async"
           className="h-14 w-auto max-w-full object-contain"
         />
       ) : (

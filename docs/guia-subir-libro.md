@@ -6,6 +6,7 @@
 
 - Cambia el nombre de los archivos **sin espacios, sin tildes y sin ñ**, con guiones entre palabras. Ejemplo: `colombia-entre-la-rebeldia-y-la-esperanza.jpg` y `colombia-entre-la-rebeldia-y-la-esperanza.pdf`.
 - La portada debe ser **vertical**, como la de un libro. En la página se muestra en formato vertical y, si la imagen no tiene esa forma, se recorta.
+- Que la portada no pase de **1000 px de ancho** ni de **300 KB**: se muestra pequeña y así carga rápido. Para reducirla puedes usar https://squoosh.app.
 - Si el PDF pesa más de 20 MB, conviene comprimirlo antes para que se descargue rápido.
 
 ## 2. Subir la portada y el PDF a Cloudflare

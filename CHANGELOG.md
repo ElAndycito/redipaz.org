@@ -8,6 +8,36 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**, **Documen
 
 ## Sin publicar
 
+Bloque 2 de la auditoría (rendimiento) y alianza audiovisual con Kavilando.
+
+### Agregado
+- Banner **«Miradas que tejen paz»** (alianza audiovisual REDIPAZ y Kavilando) en `/multimedia`
+  (`components/multimedia/kavilando-alliance.tsx`): texto sobre el azul, los dos logos sobre fondo
+  claro (ambos son oscuros o azules sobre transparente) y enlace al canal.
+- Los 3 videos largos más recientes del canal de Kavilando, leídos en cada build del feed RSS público
+  (`lib/youtube.ts`, sin clave de API): primero la lista `UULF…` (solo videos largos) y, si falla,
+  el feed del canal sin Shorts. Se quitan los emojis del inicio de los títulos. Si YouTube no
+  responde, la sección muestra solo el banner y el build sigue. Con el rebuild de 6 h, siempre al día.
+- `scripts/optimizar-imagenes.mjs` (`--simular`): achica y recomprime `public/images` sin cambiar
+  nombres ni formatos, para no romper los enlaces guardados en Notion. Contenido a 1400 px como
+  máximo, logos de aliados a 400 px; JPG con mozjpeg (calidad 80), PNG con paleta (calidad 85); solo
+  reemplaza si ahorra al menos 5 %. Usa el `sharp` que trae Next.js.
+
+### Cambiado
+- `public/images`: 273 de 303 imágenes optimizadas, 82,4 MB → 32,7 MB (−60 %).
+- Multimedia paginado por sección: 4 videos por sección (12 al elegir una sola) y «Ver más videos de
+  …» suma 6; muestra «Mostrando X de N» (`aria-live`). Se reinicia al buscar o filtrar. El HTML de
+  `/multimedia` dibuja 42 miniaturas en lugar de 262.
+- Jerarquía de títulos en Multimedia: H2 para la alianza y para «Archivo audiovisual de la red», H3
+  por sección y H4 por video.
+- Logos de aliados con `loading="lazy"` y `decoding="async"`.
+
+### Documentación
+- Guía de eventos: tamaño recomendado de la imagen (1400 px, 500 KB) y que el «Evento pasado» ya es
+  automático. Guía de libros: tamaño recomendado de la portada (1000 px, 300 KB).
+
+## 2026-12-03 (bloque 1 de la auditoría)
+
 Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
 
 ### Agregado

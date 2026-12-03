@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Search } from 'lucide-react'
+import { ChevronDown, Plus, Search } from 'lucide-react'
 import { VideoEmbed } from '@/components/multimedia/video-embed'
 import type { Video } from '@/lib/site-data'
 
@@ -13,9 +13,25 @@ const normalize = (value: string) =>
 
 const TODAS = 'todas'
 
+// Videos visibles por sección: pocos al ver todas las secciones (la página
+// tenía más de 260 videos de una vez), más al elegir una sola. Cada clic en
+// «Ver más» suma STEP (múltiplo de 2, por las dos columnas).
+const INITIAL_ALL = 4
+const INITIAL_ONE = 12
+const STEP = 6
+
+// Id estable para enlazar cada sección con su título (aria-labelledby).
+const slug = (value: string) =>
+  normalize(value)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
 export function VideoBrowser({ videos }: { videos: Video[] }) {
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<string>(TODAS)
+  // Cuántos videos se ven en cada sección; se reinicia al buscar o filtrar.
+  const [shown, setShown] = useState<Record<string, number>>({})
+  const initial = selected === TODAS ? INITIAL_ALL : INITIAL_ONE
 
   // Orden estable para el desplegable: más videos primero, «Otros» al final.
   const allCategories = [...new Set(videos.map((v) => v.category))].sort((a, b) => {
@@ -46,7 +62,10 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setShown({})
+            }}
             placeholder="Buscar videos por título, descripción o sección…"
             aria-label="Buscar videos"
             className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary"
@@ -55,7 +74,10 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
         <div className="relative sm:w-64">
           <select
             value={selected}
-            onChange={(event) => setSelected(event.target.value)}
+            onChange={(event) => {
+              setSelected(event.target.value)
+              setShown({})
+            }}
             aria-label="Filtrar por sección"
             className="w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-4 pr-10 text-sm text-foreground focus:border-primary"
           >
@@ -86,22 +108,35 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
 
       {categories.map((category) => {
         const categoryVideos = filtered.filter((v) => v.category === category)
+        const limit = shown[category] ?? initial
+        const visible = categoryVideos.slice(0, limit)
+        const remaining = categoryVideos.length - visible.length
         return (
-          <div key={category} className="mt-14">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              {category}
-            </h2>
+          <section key={category} className="mt-14" aria-labelledby={`seccion-${slug(category)}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3
+                id={`seccion-${slug(category)}`}
+                className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+              >
+                {category}
+              </h3>
+              <p className="text-sm text-muted-foreground" aria-live="polite">
+                {visible.length < categoryVideos.length
+                  ? `Mostrando ${visible.length} de ${categoryVideos.length} videos`
+                  : `${categoryVideos.length} ${categoryVideos.length === 1 ? 'video' : 'videos'}`}
+              </p>
+            </div>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {categoryVideos.map((video) => (
+              {visible.map((video) => (
                 <article
                   key={video.id}
                   className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
                 >
                   <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
                   <div className="flex flex-col gap-2 p-5">
-                    <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
+                    <h4 className="font-serif text-lg leading-snug text-foreground text-balance">
                       {video.title}
-                    </h3>
+                    </h4>
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {video.description}
                     </p>
@@ -109,7 +144,24 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
                 </article>
               ))}
             </div>
-          </div>
+            {remaining > 0 && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShown((current) => ({ ...current, [category]: limit + STEP }))
+                  }
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-primary transition-colors hover:border-accent"
+                >
+                  <Plus aria-hidden="true" className="size-4" />
+                  Ver más videos de «{category}»
+                  <span className="font-normal text-muted-foreground">
+                    ({remaining} {remaining === 1 ? 'restante' : 'restantes'})
+                  </span>
+                </button>
+              </div>
+            )}
+          </section>
         )
       })}
     </div>

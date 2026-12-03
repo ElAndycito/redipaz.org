@@ -6,6 +6,8 @@
 
 - Cambia el nombre del archivo **sin espacios, sin tildes y sin ñ**, con guiones entre palabras. Ejemplo: `foro-paz-diciembre-2026.jpg` (bien), `Foro de Paz (final).jpg` (mal).
 - Mejor una imagen horizontal: en el listado se recorta al centro. En la página del evento se ve completa.
+- Que no pase de **1400 px de ancho** ni de **500 KB**: así carga rápido en el celular y el texto del cartel se sigue leyendo. Para reducirla puedes usar https://squoosh.app (ancho 1400, formato JPG o WebP).
+- Esta imagen también es la que se ve al compartir la noticia por WhatsApp o Facebook. Si no tiene imagen, se muestra una foto general de la red.
 
 ## 2. Subir la imagen a Cloudflare
 
@@ -34,7 +36,7 @@ El sitio se actualiza solo cuatro veces al día: **12 a. m., 6 a. m., 12 p. m. y
 
 ## 5. Cuando el evento ya pasó
 
-Cambia **Tipo** a `Evento pasado`. No cambia solo.
+No hay que hacer nada: cuando la fecha del evento pasa, la página lo muestra sola como **Evento pasado** en la siguiente actualización. En Notion la columna **Tipo** sigue diciendo `Próximo evento`. Si quieres que Notion también quede al día, cámbiala a mano a `Evento pasado`; para la página no hace falta.
 
 ## Reglas importantes
 

@@ -1,3 +1,4 @@
+import { KavilandoAlliance } from '@/components/multimedia/kavilando-alliance'
 import { VideoBrowser } from '@/components/multimedia/video-browser'
 import { getMultimedia } from '@/lib/notion'
 
@@ -23,6 +24,17 @@ export default async function MultimediaPage() {
           <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
             Cátedras, documentales y entrevistas producidos por los nodos de la
             red, y los episodios de nuestro pódcast sobre paz y memoria.
+          </p>
+        </div>
+
+        <KavilandoAlliance />
+
+        <div className="mt-20 max-w-2xl">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
+            Archivo audiovisual de la red
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
+            Cátedras, foros y conversatorios de la red, organizados por secciones.
           </p>
         </div>
 
