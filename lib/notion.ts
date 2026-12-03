@@ -207,6 +207,7 @@ function toNewsItems(pages: PageObjectResponse[]): NewsItem[] {
       category: readSelect(props, 'Categoría'),
       excerpt: readRichText(props, 'Resumen'),
       image: readUrl(props, 'Imagen'),
+      link: readUrl(props, 'Enlace') || undefined,
     } satisfies NewsItem
   })
 

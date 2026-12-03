@@ -1,11 +1,33 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, CalendarDays } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, CalendarDays } from 'lucide-react'
 import { getNoticias } from '@/lib/notion'
 import { baseOpenGraph, defaultShareImage, shareDescription } from '@/lib/seo'
 import { NewsTypeBadge } from '@/components/news-type-badge'
+import { actionVariants } from '@/components/ui/action-styles'
 import { formatDate } from '@/lib/site-data'
+
+const urlPattern = /(https?:\/\/[^\s)>\]]+)/g
+
+// Un enlace escrito dentro del Resumen también se puede abrir con un clic.
+function linkify(paragraph: string) {
+  return paragraph.split(urlPattern).map((part, i) =>
+    i % 2 === 1 ? (
+      <a
+        key={i}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all font-medium text-primary underline underline-offset-2 hover:text-accent-text"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
 
 export async function generateStaticParams() {
   const items = await getNoticias()
@@ -102,10 +124,23 @@ export default async function NewsDetailPage({
               key={i}
               className="text-lg leading-relaxed text-muted-foreground text-justify hyphens-auto"
             >
-              {paragraph}
+              {linkify(paragraph)}
             </p>
           ))}
       </div>
+
+      {item.link && (
+        <a
+          href={item.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={actionVariants({ variant: 'outline', size: 'md', className: 'mt-8' })}
+        >
+          Ver más
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+          <span className="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+      )}
     </article>
   )
 }

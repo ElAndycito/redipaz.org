@@ -56,6 +56,8 @@ export type NewsItem = {
   category: string
   excerpt: string
   image: string
+  // Enlace externo de la noticia (nota completa, inscripción, transmisión…).
+  link?: string
 }
 
 export const newsTypeLabels: Record<NewsType, string> = {

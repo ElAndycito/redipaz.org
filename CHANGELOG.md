@@ -26,6 +26,11 @@ Numeración: `0.x`, desarrollo antes de la publicación; `1.0`, el sitio en redi
 
 ## Sin publicar
 
+### Agregado
+- Noticias y Eventos: columna `Enlace` (URL) en Notion. El detalle de la noticia muestra el enlace
+  como un botón «Ver más» y los enlaces escritos dentro del Resumen se pueden abrir con un clic.
+  `scripts/verificar-notion.mjs` espera la columna nueva y la guía para publicar eventos la explica.
+
 ### Cambiado
 - «Cátedras y ponencias» queda retirada de forma definitiva: los videos de cátedras y conversatorios
   se presentan en Multimedia. En Notion, la columna `Tipo` de Producción ya no tiene esas opciones y

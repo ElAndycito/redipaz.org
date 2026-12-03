@@ -56,6 +56,7 @@ const ESPERADO = {
       Categoría: "select",
       Resumen: "rich_text",
       Imagen: "url",
+      Enlace: "url",
       Publicado: "checkbox",
     },
     opciones: { Tipo: ["Próximo evento", "Evento pasado", "Noticia"] },

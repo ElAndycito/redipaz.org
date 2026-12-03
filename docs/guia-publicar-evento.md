@@ -26,8 +26,9 @@ Abre la base **Noticias y Eventos** (aquí mismo) → **Nuevo**, y llena:
 | Fecha | La fecha **en que se realiza el evento**, no la de hoy |
 | Tipo | `Próximo evento` |
 | Categoría | Una de la lista (Foro, Seminario, Congreso, Taller, Encuentro, Convocatoria…). No crear categorías nuevas |
-| Resumen | Toda la información. Para separar párrafos usa **Shift + Enter** |
+| Resumen | Toda la información. Para separar párrafos usa **Shift + Enter**. Los enlaces no van aquí: van en **Enlace** |
 | Imagen | El enlace del paso 2 |
+| Enlace | Opcional. El enlace a la nota completa, la inscripción, la transmisión o un PDF. En la página sale como un botón **Ver más** |
 | Publicado | Marcar **solo al final**, cuando todo esté revisado |
 
 ## 4. Esperar a que salga en la página
@@ -45,7 +46,8 @@ No hay que hacer nada: cuando la fecha del evento pasa, la página lo muestra so
 - No cambies los nombres de las columnas ni las opciones de Tipo o Categoría: la página deja de reconocerlos.
 - Para quitar algo de la página, desmarca **Publicado**. No hace falta borrar la fila.
 - No arrastres imágenes directamente a Notion: esos enlaces caducan y la imagen deja de verse.
-- Por ahora un evento no puede llevar un PDF adjunto. Si hace falta, avisa al encargado del sitio.
+- Si el evento tiene un PDF (programa, convocatoria), súbelo a Cloudflare en la carpeta **documentos/eventos** y pon su enlace en **Enlace**.
+- Cada noticia o evento lleva un solo botón. Si hay más enlaces, el principal va en **Enlace** y los demás pueden ir escritos en el Resumen: también se pueden abrir.
 
 ## Para noticias (no eventos)
 
