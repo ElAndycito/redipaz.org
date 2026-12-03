@@ -2,15 +2,14 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, BookOpen, FileText, Mic, Search } from 'lucide-react'
+import { ArrowUpRight, BookOpen, FileText, Search } from 'lucide-react'
 import { PublicationCard } from '@/components/cards/publication-card'
 import { Pagination } from '@/components/pagination'
-import type { Article, Book, Talk } from '@/lib/site-data'
+import type { Article, Book } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
 const tabs = [
   { id: 'libros', label: 'Libros', icon: BookOpen },
-  { id: 'catedras', label: 'Cátedras y ponencias', icon: Mic },
   { id: 'articulos', label: 'Artículos y memorias', icon: FileText },
 ] as const
 
@@ -20,20 +19,14 @@ const PAGE_SIZE = 4
 
 export function ProductionTabs({
   books,
-  talks,
   articles,
 }: {
   books: Book[]
-  talks: Talk[]
   articles: Article[]
 }) {
   const [active, setActive] = useState<TabId>('libros')
-  const [talksPage, setTalksPage] = useState(1)
   const [articlesPage, setArticlesPage] = useState(1)
   const [articleQuery, setArticleQuery] = useState('')
-
-  const talksPageCount = Math.max(1, Math.ceil(talks.length / PAGE_SIZE))
-  const visibleTalks = talks.slice((talksPage - 1) * PAGE_SIZE, talksPage * PAGE_SIZE)
 
   const normalize = (value: string) =>
     value
@@ -96,57 +89,6 @@ export function ProductionTabs({
             className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground"
           >
             Aún no hay libros publicados.
-          </p>
-        ))}
-
-      {active === 'catedras' &&
-        (talks.length > 0 ? (
-        <div role="tabpanel">
-          <Pagination
-            page={talksPage}
-            pageCount={talksPageCount}
-            onPageChange={setTalksPage}
-            ariaLabel="Paginación de cátedras y ponencias"
-            className="mt-8"
-          />
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {visibleTalks.map((talk) => (
-              <article
-                key={talk.id}
-                className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span
-                    className={cn(
-                      'rounded-full px-3 py-1 text-xs font-semibold tracking-wide',
-                      talk.kind === 'Cátedra'
-                        ? 'bg-accent text-accent-foreground'
-                        : 'bg-secondary text-secondary-foreground',
-                    )}
-                  >
-                    {talk.kind}
-                  </span>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {talk.year}
-                  </span>
-                </div>
-                <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
-                  {talk.title}
-                </h3>
-                <p className="text-sm text-muted-foreground">{talk.speakers}</p>
-                <p className="mt-auto pt-1 text-xs font-medium uppercase tracking-wider text-accent">
-                  {talk.event}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-        ) : (
-          <p
-            role="tabpanel"
-            className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground"
-          >
-            Aún no hay cátedras ni ponencias publicadas.
           </p>
         ))}
 

@@ -20,7 +20,7 @@ docentes de la red.
 ## Secciones
 
 - **Noticias y Eventos**: noticias, comunicados y eventos, con filtro por tipo y año.
-- **Producción Académica**: libros, artículos y memorias (con buscador), cátedras y ponencias.
+- **Producción Académica**: libros, artículos y memorias (con buscador).
 - **Multimedia**: videos y pódcast organizados por categoría, con buscador.
 - **Repositorio**: informes de gestión y documentos base descargables, con buscador.
 - **Quiénes Somos**: misión, visión, historia e instituciones aliadas.
