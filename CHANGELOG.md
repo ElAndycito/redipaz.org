@@ -6,7 +6,7 @@ lenguaje no técnico, ver los reportes para la red en [`reportes/`](reportes/).
 
 Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**, **Documentación**.
 
-## Sin publicar
+## 2026-12-03
 
 ### Agregado
 - «Años de trayectoria» se calcula en cada build: `new Date().getFullYear() - siteInfo.foundedYear`
