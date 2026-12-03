@@ -29,6 +29,9 @@ export const siteInfo = {
   email: 'redipazcolombia@gmail.com',
   phone: '+57 305 4784787',
   address: 'Medellín, Colombia',
+  // Año de creación de REDUNIPAZ, antecedente de la red (ver «Nuestra
+  // historia»). Con él se calculan los «Años de trayectoria».
+  foundedYear: 1997,
   social: {
     twitter: 'https://x.com/RedipazColombia',
     facebook: 'https://www.facebook.com/share/1D3F3ZoyMG/',
@@ -244,13 +247,14 @@ export const books: Book[] = [
 export type Stat = {
   value: string
   label: string
-  // 'aliados': el valor se calcula con la cantidad de instituciones
-  // publicadas en Notion, para que la cifra no se desfase de la lista.
-  source?: 'aliados'
+  // Cifras que se calculan en cada build para que no se desactualicen:
+  // 'aliados' = instituciones publicadas en la base «Aliados» de Notion;
+  // 'trayectoria' = años desde siteInfo.foundedYear.
+  source?: 'aliados' | 'trayectoria'
 }
 
 export const stats: Stat[] = [
-  { value: '29', label: 'Años de trayectoria' },
+  { value: '', label: 'Años de trayectoria', source: 'trayectoria' },
   { value: '120+', label: 'Eventos académicos' },
   { value: '90+', label: 'Publicaciones' },
   { value: '', label: 'Instituciones aliadas', source: 'aliados' },
