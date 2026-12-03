@@ -9,9 +9,9 @@
 
 ## 2. Subir la imagen a Cloudflare
 
-1. Entra a Cloudflare con el correo de REDIPAZ → **R2** → bucket **redipaz-archivos** → carpeta **imagenes**.
+1. Entra a Cloudflare con el correo de REDIPAZ → **R2** → bucket **redipaz-archivos** → carpeta **imagenes/eventos**.
 2. Pulsa **Upload** y sube el archivo.
-3. Arma el enlace así: `https://archivos.redipaz.org/imagenes/NOMBRE-DEL-ARCHIVO.jpg`
+3. Arma el enlace así: `https://archivos.redipaz.org/imagenes/eventos/NOMBRE-DEL-ARCHIVO.jpg`
 4. **Abre ese enlace en el navegador.** Si ves la imagen, está bien. Si no, revisa el nombre: mayúsculas y extensión cuentan (`.jpg` no es lo mismo que `.jpeg`).
 
 ## 3. Crear el evento en Notion

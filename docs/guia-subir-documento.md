@@ -10,9 +10,9 @@
 
 ## 2. Subir el PDF a Cloudflare
 
-1. Entra a Cloudflare con el correo de REDIPAZ → **R2** → bucket **redipaz-archivos** → carpeta **documentos**.
+1. Entra a Cloudflare con el correo de REDIPAZ → **R2** → bucket **redipaz-archivos** → carpeta **documentos/repositorio**.
 2. Pulsa **Upload** y sube el archivo.
-3. Arma el enlace así: `https://archivos.redipaz.org/documentos/NOMBRE-DEL-ARCHIVO.pdf`
+3. Arma el enlace así: `https://archivos.redipaz.org/documentos/repositorio/NOMBRE-DEL-ARCHIVO.pdf`
 4. **Abre ese enlace en el navegador.** Si se abre el PDF, está bien. Si no, revisa el nombre: mayúsculas y extensión cuentan.
 
 ## 3. Crear el documento en Notion

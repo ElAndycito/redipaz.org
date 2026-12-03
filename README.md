@@ -56,6 +56,7 @@ y tienen copia en este repositorio:
 
 - [Cómo publicar un evento](docs/guia-publicar-evento.md)
 - [Cómo subir un documento al Repositorio](docs/guia-subir-documento.md)
+- [Cómo subir un libro a Producción Académica](docs/guia-subir-libro.md)
 
 ## Stack técnico
 
