@@ -24,7 +24,7 @@ export function HistoryTimeline() {
               <h3 className="mt-1 font-serif text-xl font-semibold text-foreground">
                 {event.title}
               </h3>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty whitespace-pre-line text-justify">
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty whitespace-pre-line text-justify hyphens-auto">
                 {event.description}
               </p>
             </li>

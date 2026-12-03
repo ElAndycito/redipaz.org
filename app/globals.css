@@ -107,6 +107,18 @@
     outline-color: var(--accent);
   }
 
+  /* Quien pide menos movimiento en su sistema no ve zooms ni transiciones. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* Que el encabezado fijo no tape el destino del enlace «Saltar al
      contenido» ni los elementos que reciben foco. */
   html {

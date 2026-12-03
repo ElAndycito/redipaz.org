@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 type SectionHeadingProps = {
   eyebrow?: string
@@ -38,7 +38,7 @@ export function SectionHeading({
           className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:text-accent-text"
         >
           {link.label}
-          <ArrowUpRight className="size-4" />
+          <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       ) : null}
     </div>

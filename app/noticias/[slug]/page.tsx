@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, CalendarDays } from 'lucide-react'
 import { getNoticias } from '@/lib/notion'
 import { baseOpenGraph, defaultShareImage, shareDescription } from '@/lib/seo'
-import { formatDate, newsTypeLabels } from '@/lib/site-data'
+import { NewsTypeBadge } from '@/components/news-type-badge'
+import { formatDate } from '@/lib/site-data'
 
 export async function generateStaticParams() {
   const items = await getNoticias()
@@ -60,17 +61,15 @@ export default async function NewsDetailPage({
       </Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold tracking-wide text-secondary-foreground">
-          {newsTypeLabels[item.type]}
-        </span>
+        <NewsTypeBadge type={item.type} />
         {item.category && (
-          <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold tracking-wide text-accent-foreground">
+          <span className="rounded-full border border-border px-3 py-1 text-xs font-semibold tracking-wide text-muted-foreground">
             {item.category}
           </span>
         )}
         {item.date && (
           <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <CalendarDays className="size-4 text-accent" />
+            <CalendarDays aria-hidden="true" className="size-4 text-accent" />
             <time dateTime={item.date}>{formatDate(item.date)}</time>
           </span>
         )}

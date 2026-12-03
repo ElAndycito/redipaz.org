@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { ArrowUpRight, CalendarDays } from 'lucide-react'
+import { actionVariants } from '@/components/ui/action-styles'
 import { VideoEmbed } from '@/components/multimedia/video-embed'
 import { formatDate, siteInfo } from '@/lib/site-data'
 import { getKavilandoLatest, kavilandoChannel } from '@/lib/youtube'
@@ -32,7 +33,7 @@ export async function KavilandoAlliance() {
             href={kavilandoChannel.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-primary-foreground/30 px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+            className={actionVariants({ variant: 'outline-inverse', size: 'md', className: 'mt-1' })}
           >
             Ver el canal en YouTube
             <ArrowUpRight aria-hidden="true" className="size-4" />

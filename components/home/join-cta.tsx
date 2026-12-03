@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { actionVariants } from '@/components/ui/action-styles'
 
 export function JoinCta() {
   return (
@@ -15,7 +16,7 @@ export function JoinCta() {
         </div>
         <Link
           href="/contacto"
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-base font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+          className={actionVariants({ variant: 'cta' })}
         >
           Contáctanos
           <ArrowRight className="size-5" />

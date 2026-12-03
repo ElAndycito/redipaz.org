@@ -8,6 +8,50 @@ Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**, **Documen
 
 ## Sin publicar
 
+Bloque 4 de la auditoría: pulido, accesibilidad y mantenimiento.
+
+### Agregado
+- Componentes comunes: `PageHeading` (etiqueta + H1 + descripción, en 5 páginas), `EmptyState`
+  (recuadro punteado de «sin resultados», 10 usos), `SearchInput` (3 buscadores), `NewsTypeBadge`
+  (tipo de noticia, igual en la tarjeta y el detalle) y `actionVariants` en
+  `components/ui/action-styles.ts` (botones `cta`, `outline-inverse` y `outline`, 6 usos).
+- Inicio: franja compacta de logos de aliados (`PartnersSection variant="compact"`) con «Ver las N
+  instituciones» → `/quienes-somos#aliados`. Quiénes Somos mantiene las tarjetas completas. En móvil
+  el inicio pasa de ~8.030 a ~6.565 px de alto.
+- Encabezado: «REDIPAZ» en texto junto al logo (y el nombre completo en móvil y tableta); entre
+  1024 y 1279 px solo el logo, para que el menú no se parta.
+- `prefers-reduced-motion`: sin transiciones ni animaciones para quien lo pide en su sistema.
+
+### Cambiado
+- Pestañas de Producción según el patrón de WAI-ARIA: `aria-controls`/`aria-labelledby`, tabindex
+  móvil (solo la activa entra en el Tab) y flechas, Inicio y Fin para cambiar de pestaña.
+- Tarjeta de noticia con un solo enlace (el título, estirado sobre la tarjeta): antes eran tres al
+  mismo destino. La imagen pasa a `alt=""` (el título ya está escrito) y el foco se ve en toda la
+  tarjeta (`has-[a:focus-visible]`). Zoom de imágenes solo con `motion-safe`.
+- Flechas: → para enlaces internos («Ver todo», «Leer más») y ↗ solo para sitios externos.
+- Aliados: los enlaces a los sitios de las instituciones se abren en otra pestaña y lo anuncian a
+  los lectores de pantalla; en las tarjetas completas el logo usa `alt=""` porque el nombre ya está
+  escrito.
+- Artículos externos («Leer») se abren en otra pestaña, con el título en el texto del enlace para
+  lectores de pantalla.
+- Footer: enlaces de navegación de ~32 px de alto (antes 17 px).
+- Texto justificado de Quiénes Somos con `hyphens-auto` (sin huecos entre palabras).
+- Campos de búsqueda y filtros con `text-base` en móvil (sin zoom en iPhone).
+- `/noticias` manda al navegador solo los primeros 240 caracteres de cada resumen, no el texto
+  completo de las 291 noticias.
+
+### Eliminado
+- `components/page-placeholder.tsx` (sin uso).
+
+### Sin cambios, a propósito
+- Paginación: los botones se quedan en 32 px en móvil. Con 40 px, las 9 casillas no caben en 343 px
+  de ancho y la barra se partiría en dos líneas. 32 px cumple WCAG 2.2 AA (mínimo 24 px).
+- Datos de muestra de `lib/site-data.ts`: siguen como respaldo para el desarrollo local sin Notion.
+  En CI nunca se publican (`REQUIRE_NOTION`).
+- Imagen del hero a 1920 px: no hay un original más grande que el actual (1100 px).
+
+## 2026-12-03 (bloque 2 y alianza con Kavilando)
+
 Bloque 2 de la auditoría (rendimiento) y alianza audiovisual con Kavilando.
 
 ### Agregado

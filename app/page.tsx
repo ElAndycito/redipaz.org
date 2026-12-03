@@ -12,7 +12,7 @@ export default function HomePage() {
       <StatsBand />
       <NewsSection />
       <PublicationsSection />
-      <PartnersSection />
+      <PartnersSection variant="compact" />
       <JoinCta />
     </>
   )

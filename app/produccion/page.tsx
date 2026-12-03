@@ -1,3 +1,4 @@
+import { PageHeading } from '@/components/page-heading'
 import { ProductionTabs } from '@/components/production/production-tabs'
 import { getProduccion } from '@/lib/notion'
 
@@ -11,18 +12,11 @@ export default async function ProduccionPage() {
   const { books, articles } = await getProduccion()
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="max-w-2xl">
-        <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
-          Producción académica
-        </span>
-        <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">
-          Conocimiento abierto para la paz
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
-          Libros, artículos y memorias resultado de la investigación
-          colaborativa de las universidades que integran la red.
-        </p>
-      </div>
+      <PageHeading
+        eyebrow="Producción académica"
+        title="Conocimiento abierto para la paz"
+        description="Libros, artículos y memorias resultado de la investigación colaborativa de las universidades que integran la red."
+      />
 
       <div className="mt-12">
         <ProductionTabs books={books} articles={articles} />

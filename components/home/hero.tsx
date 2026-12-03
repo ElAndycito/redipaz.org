@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { actionVariants } from '@/components/ui/action-styles'
 import { siteInfo } from '@/lib/site-data'
 
 export function Hero() {
@@ -34,14 +35,14 @@ export function Hero() {
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/quienes-somos"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-base font-semibold text-accent-foreground transition-colors hover:bg-accent/90"
+            className={actionVariants({ variant: 'cta' })}
           >
             Conócenos
             <ArrowRight className="size-5" />
           </Link>
           <Link
             href="/noticias"
-            className="inline-flex h-12 items-center justify-center rounded-lg border border-primary-foreground/30 px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+            className={actionVariants({ variant: 'outline-inverse' })}
           >
             Ver eventos
           </Link>

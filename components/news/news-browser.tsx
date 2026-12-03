@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { SearchX } from 'lucide-react'
+import { EmptyState } from '@/components/empty-state'
 import { EventCard } from '@/components/cards/event-card'
 import { Pagination } from '@/components/pagination'
 import { newsTypeLabels, type NewsItem, type NewsType } from '@/lib/site-data'
@@ -77,7 +78,7 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
           <select
             value={year}
             onChange={(e) => updateFilters(() => setYear(e.target.value))}
-            className="rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground"
+            className="rounded-lg border border-border bg-card px-3 py-2 text-base font-medium text-foreground sm:text-sm"
           >
             <option value="todos">Todos</option>
             {years.map((y) => (
@@ -104,12 +105,7 @@ export function NewsBrowser({ items }: { items: NewsItem[] }) {
           ))}
         </div>
       ) : (
-        <div className="mt-10 flex flex-col items-center gap-3 rounded-xl border border-dashed border-border py-16 text-center">
-          <SearchX className="size-8 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">
-            No hay resultados para los filtros seleccionados.
-          </p>
-        </div>
+        <EmptyState icon={SearchX}>No hay resultados para los filtros seleccionados.</EmptyState>
       )}
     </div>
   )

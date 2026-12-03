@@ -42,12 +42,14 @@ export function SiteFooter() {
           <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-accent">
             Navegación
           </h3>
-          <ul className="mt-4 space-y-2.5">
+          {/* inline-block + py-1.5: cada enlace mide ~32 px de alto, más
+              cómodo de tocar en el celular que la línea de texto sola. */}
+          <ul className="mt-3 space-y-0.5">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+                  className="inline-block py-1.5 text-sm text-primary-foreground/75 transition-colors hover:text-primary-foreground"
                 >
                   {link.label}
                 </Link>

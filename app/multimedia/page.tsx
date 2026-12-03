@@ -1,3 +1,4 @@
+import { PageHeading } from '@/components/page-heading'
 import { KavilandoAlliance } from '@/components/multimedia/kavilando-alliance'
 import { VideoBrowser } from '@/components/multimedia/video-browser'
 import { getMultimedia } from '@/lib/notion'
@@ -14,18 +15,11 @@ export default async function MultimediaPage() {
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
-            Multimedia
-          </span>
-          <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">
-            Videos y pódcast de la red
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
-            Cátedras, documentales y entrevistas producidos por los nodos de la
-            red, y los episodios de nuestro pódcast sobre paz y memoria.
-          </p>
-        </div>
+        <PageHeading
+          eyebrow="Multimedia"
+          title="Videos y pódcast de la red"
+          description="Cátedras, documentales y entrevistas producidos por los nodos de la red, y los episodios de nuestro pódcast sobre paz y memoria."
+        />
 
         <KavilandoAlliance />
 

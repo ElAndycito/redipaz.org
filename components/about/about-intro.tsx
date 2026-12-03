@@ -23,7 +23,7 @@ export function AboutIntro() {
         <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
           {aboutIntro.title}
         </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-primary-foreground/80 text-pretty whitespace-pre-line text-justify">
+        <p className="max-w-2xl text-lg leading-relaxed text-primary-foreground/80 text-pretty whitespace-pre-line text-justify hyphens-auto">
           {aboutIntro.lead}
         </p>
       </div>

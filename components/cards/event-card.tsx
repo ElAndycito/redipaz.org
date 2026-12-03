@@ -1,29 +1,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, CalendarDays } from 'lucide-react'
-import { formatDate, newsTypeLabels, type NewsItem } from '@/lib/site-data'
-import { cn } from '@/lib/utils'
+import { ArrowRight, CalendarDays } from 'lucide-react'
+import { NewsTypeBadge } from '@/components/news-type-badge'
+import { formatDate, type NewsItem } from '@/lib/site-data'
 
-const typeStyles: Record<NewsItem['type'], string> = {
-  'proximo-evento': 'bg-accent text-accent-foreground',
-  'evento-pasado': 'bg-secondary text-secondary-foreground',
-  noticia: 'bg-primary text-primary-foreground',
-}
-
+// Toda la tarjeta lleva a la noticia, pero con UN solo enlace (el del
+// título, estirado sobre la tarjeta con after:inset-0): antes había tres
+// enlaces iguales por tarjeta y un lector de pantalla leía el título dos veces.
 export function EventCard({ item }: { item: NewsItem }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg">
-      <Link
-        href={`/noticias/${item.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden"
-      >
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary">
+      <div className="relative aspect-[16/10] overflow-hidden">
         {item.image ? (
           <Image
             src={item.image}
-            alt={item.title}
+            alt=""
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
           />
         ) : (
           // Sin imagen en Notion: un fondo de la marca en lugar de un recuadro gris.
@@ -37,21 +31,14 @@ export function EventCard({ item }: { item: NewsItem }) {
             </span>
           </span>
         )}
-        <span
-          className={cn(
-            'absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold tracking-wide',
-            typeStyles[item.type],
-          )}
-        >
-          {newsTypeLabels[item.type]}
-        </span>
-      </Link>
+        <NewsTypeBadge type={item.type} className="absolute left-3 top-3" />
+      </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           {item.date && (
             <>
-              <CalendarDays className="size-4 text-accent" />
+              <CalendarDays aria-hidden="true" className="size-4 text-accent" />
               <time dateTime={item.date}>{formatDate(item.date)}</time>
               <span aria-hidden="true">·</span>
             </>
@@ -60,7 +47,10 @@ export function EventCard({ item }: { item: NewsItem }) {
         </div>
 
         <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
-          <Link href={`/noticias/${item.slug}`} className="hover:text-primary">
+          <Link
+            href={`/noticias/${item.slug}`}
+            className="after:absolute after:inset-0 focus-visible:outline-none group-hover:text-primary"
+          >
             {item.title}
           </Link>
         </h3>
@@ -69,13 +59,13 @@ export function EventCard({ item }: { item: NewsItem }) {
           {item.excerpt}
         </p>
 
-        <Link
-          href={`/noticias/${item.slug}`}
-          className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-primary hover:text-accent-text"
+        <span
+          aria-hidden="true"
+          className="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-primary group-hover:text-accent-text"
         >
           Leer más
-          <ArrowUpRight className="size-4" />
-        </Link>
+          <ArrowRight className="size-4" />
+        </span>
       </div>
     </article>
   )

@@ -1,7 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Plus, Search } from 'lucide-react'
+import { ChevronDown, Plus } from 'lucide-react'
+import { EmptyState } from '@/components/empty-state'
+import { SearchInput } from '@/components/search-input'
+import { actionVariants } from '@/components/ui/action-styles'
 import { VideoEmbed } from '@/components/multimedia/video-embed'
 import type { Video } from '@/lib/site-data'
 
@@ -57,20 +60,16 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
   return (
     <div>
       <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1 sm:max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value)
-              setShown({})
-            }}
-            placeholder="Buscar videos por título, descripción o sección…"
-            aria-label="Buscar videos"
-            className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary"
-          />
-        </div>
+        <SearchInput
+          value={query}
+          onChange={(value) => {
+            setQuery(value)
+            setShown({})
+          }}
+          placeholder="Buscar videos por título, descripción o sección…"
+          label="Buscar videos"
+          className="flex-1 sm:max-w-md"
+        />
         <div className="relative sm:w-64">
           <select
             value={selected}
@@ -79,7 +78,7 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
               setShown({})
             }}
             aria-label="Filtrar por sección"
-            className="w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-4 pr-10 text-sm text-foreground focus:border-primary"
+            className="w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-4 pr-10 text-base text-foreground focus:border-primary sm:text-sm"
           >
             <option value={TODAS}>Todas las secciones</option>
             {allCategories.map((category) => (
@@ -93,17 +92,15 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
       </div>
 
       {videos.length === 0 && (
-        <p className="mt-14 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
-          Aún no hay videos publicados. Vuelve pronto.
-        </p>
+        <EmptyState className="mt-14">Aún no hay videos publicados. Vuelve pronto.</EmptyState>
       )}
 
       {videos.length > 0 && filtered.length === 0 && (
-        <p className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">
+        <EmptyState>
           No se encontraron videos
           {selected !== TODAS && ` en «${selected}»`}
           {q && ` para «${query.trim()}»`}.
-        </p>
+        </EmptyState>
       )}
 
       {categories.map((category) => {
@@ -151,7 +148,7 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
                   onClick={() =>
                     setShown((current) => ({ ...current, [category]: limit + STEP }))
                   }
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 text-sm font-semibold text-primary transition-colors hover:border-accent"
+                  className={actionVariants({ variant: 'outline', size: 'md' })}
                 >
                   <Plus aria-hidden="true" className="size-4" />
                   Ver más videos de «{category}»

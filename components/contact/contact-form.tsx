@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
+import { actionVariants } from '@/components/ui/action-styles'
 import { siteInfo } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
@@ -67,7 +68,7 @@ export function ContactForm() {
   if (status === 'sent') {
     return (
       <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-card p-10 text-center">
-        <CheckCircle2 className="size-10 text-accent" />
+        <CheckCircle2 aria-hidden="true" className="size-10 text-accent" />
         <h2 className="font-serif text-2xl font-bold text-foreground">
           ¡Mensaje enviado!
         </h2>
@@ -82,7 +83,7 @@ export function ContactForm() {
             setValues({ name: '', email: '', message: '' })
             setStatus('idle')
           }}
-          className="mt-2 inline-flex h-11 items-center justify-center rounded-lg border border-border px-6 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+          className={actionVariants({ variant: 'outline', size: 'md', className: 'mt-2' })}
         >
           Enviar otro mensaje
         </button>
@@ -189,7 +190,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-base font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:pointer-events-none disabled:opacity-60"
+        className={actionVariants({ variant: 'cta' })}
       >
         <Send className="size-4" />
         {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
