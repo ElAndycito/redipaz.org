@@ -24,6 +24,13 @@ Numeración: `0.x`, desarrollo antes de la publicación; `1.0`, el sitio en redi
 | [0.2.0](#020--4-al-21-de-octubre-de-2026) | 4–21 oct 2026 | Migración del contenido histórico a Notion y contenido real de la red |
 | [0.1.0](#010--9-al-22-de-septiembre-de-2026) | 9–22 sep 2026 | Sitio inicial: diseño y páginas |
 
+## Sin publicar
+
+### Cambiado
+- «Cátedras y ponencias» queda retirada de forma definitiva: los videos de cátedras y conversatorios
+  se presentan en Multimedia. En Notion, la columna `Tipo` de Producción ya no tiene esas opciones y
+  se eliminó la vista «Cátedras y Ponencias»; `scripts/verificar-notion.mjs` ya no las espera.
+
 ## 1.7.0 — 3 de diciembre de 2026
 
 Bloque 4 de la auditoría: pulido, accesibilidad y mantenimiento.
@@ -184,8 +191,8 @@ Ajustes de contenido acordados con la red y datos siempre frescos desde Notion.
 
 ### Eliminado
 - Pestaña «Cátedras y ponencias» de Producción Académica (`ProductionTabs`), junto con su lectura en
-  `lib/notion.ts` y sus datos de muestra. Pendiente de definir con la red cómo volver a presentarla
-  (probablemente con videos de YouTube).
+  `lib/notion.ts` y sus datos de muestra. La red decidió no volver a publicarla: los videos se
+  presentan en Multimedia (ver 1.6.0).
 
 ### Corregido
 - `pnpm build` borra `.next/cache/fetch-cache` antes de `next build`. Sin esto, el build podía

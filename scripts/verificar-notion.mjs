@@ -71,7 +71,7 @@ const ESPERADO = {
       Enlace: "url",
       Publicado: "checkbox",
     },
-    opciones: { Tipo: ["Libro", "Cátedra", "Ponencia", "Artículo", "Memoria", "Revista"] },
+    opciones: { Tipo: ["Libro", "Artículo", "Memoria", "Revista"] },
   },
   Multimedia: {
     props: {

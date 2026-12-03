@@ -68,11 +68,12 @@ Entre septiembre y octubre se construyó el sitio nuevo con el diseño sobrio qu
 - **Banner «Miradas que tejen paz»:** presenta la alianza audiovisual entre REDIPAZ y el Grupo Kavilando, con los dos logos y un enlace al canal de YouTube de Kavilando.
 - **Los 3 videos más recientes del canal** aparecen debajo y **se actualizan solos** con cada actualización del sitio. Se pueden ver sin salir de la página.
 - **Archivo de videos por partes:** antes la página cargaba más de 260 videos de una vez. Ahora cada sección muestra 4 videos y un botón «Ver más videos de…».
+- **Reemplaza a «Cátedras y ponencias»:** las cátedras y los conversatorios en video se consultan aquí, no en Producción Académica.
 
 ### 7. Producción Académica
 
-- **El 2 de diciembre se retiró la pestaña «Cátedras y ponencias».** Queda pendiente definir con la red cómo presentarla, probablemente con los videos de YouTube de cada cátedra.
-- La sección sigue mostrando **Libros** y **Artículos y memorias**, con buscador por título, autor o publicación.
+- **El 2 de diciembre se retiró la pestaña «Cátedras y ponencias»**, y no se volverá a publicar: los videos de cátedras y conversatorios ahora se presentan en **Multimedia**, junto con la alianza audiovisual con Kavilando.
+- La sección muestra **Libros** y **Artículos y memorias**, con buscador por título, autor o publicación.
 
 ### 8. Guías para el equipo
 
@@ -129,11 +130,10 @@ Para terminar las mejoras pendientes, necesitamos estas respuestas e insumos:
 | 2 | **Imágenes de noticias** | Fotos o invitaciones de las noticias recientes que no tienen imagen | Que cada noticia se vea y se comparta con su propia imagen. |
 | 3 | **Textos nuevos** | Revisar y aprobar los textos propuestos para el inicio, Quiénes Somos y Contacto, y la descripción de la alianza con Kavilando | Explicar mejor qué es la red, que nació en Colombia y está abierta a toda América Latina, y cómo vincularse. |
 | 4 | **Testimonios** | 2 o 3 frases cortas de docentes, estudiantes o directivos, con nombre, cargo, institución y permiso para publicarlas | Mostrar la experiencia de quienes ya participan en la red. |
-| 5 | **Cátedras y ponencias** | Definir cómo presentarlas (¿videos de YouTube por cátedra?) y qué material hay | Volver a publicar la pestaña en Producción Académica. |
-| 6 | **Nombres del menú** | Decidir si «Producción Académica» y «Repositorio» se renombran, por ejemplo «Publicaciones» y «Documentos institucionales» | Que un visitante sepa dónde buscar los libros y dónde los informes. |
-| 7 | **Responsable de aliados** | Quién del equipo mantendrá la base de Aliados en Notion | Que las nuevas instituciones aparezcan sin depender del desarrollador. |
-| 8 | **Instagram** | El enlace de la cuenta cuando esté lista | El ícono está oculto hasta tenerla. |
-| 9 | **Foto del inicio** | Si existe, la foto del congreso CLAIP en mayor resolución | Que la imagen principal se vea nítida en pantallas grandes. |
+| 5 | **Nombres del menú** | Decidir si «Producción Académica» y «Repositorio» se renombran, por ejemplo «Publicaciones» y «Documentos institucionales» | Que un visitante sepa dónde buscar los libros y dónde los informes. |
+| 6 | **Responsable de aliados** | Quién del equipo mantendrá la base de Aliados en Notion | Que las nuevas instituciones aparezcan sin depender del desarrollador. |
+| 7 | **Instagram** | El enlace de la cuenta cuando esté lista | El ícono está oculto hasta tenerla. |
+| 8 | **Foto del inicio** | Si existe, la foto del congreso CLAIP en mayor resolución | Que la imagen principal se vea nítida en pantallas grandes. |
 
 **Ya definido por la red:** el alcance es **América Latina** (por ahora todas las instituciones son colombianas), hay **17 instituciones aliadas** y el formulario de contacto indica que se responde **en el menor tiempo posible, como máximo en 5 días hábiles**.
 
@@ -145,7 +145,7 @@ Para terminar las mejoras pendientes, necesitamos estas respuestas e insumos:
 
 **Siguiente, cuando la red responda (1 a 2 semanas de trabajo):** invitar a las universidades a vincularse. Esto incluye un botón principal «Vincular mi universidad»; las secciones «Qué hace la red», «Cómo vincularse» y preguntas frecuentes; el formulario con el motivo del mensaje y el aviso de datos personales; los textos aprobados y los testimonios.
 
-**Después:** volver a publicar «Cátedras y ponencias» con el formato que defina la red, ajustar los nombres del menú si se decide cambiarlos, y hacer una prueba con tres docentes de la tarea «averiguar cómo vincular su universidad y escribirle a la red».
+**Después:** ajustar los nombres del menú si se decide cambiarlos, y hacer una prueba con tres docentes de la tarea «averiguar cómo vincular su universidad y escribirle a la red».
 
 ---
 

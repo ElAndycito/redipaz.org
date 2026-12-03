@@ -13,7 +13,7 @@
 - **Instagram:** la cuenta está en desarrollo. Mientras tanto, se quita el ícono.
 - **Actualización del sitio:** ya existe un deploy hook en Cloudflare que reconstruye el sitio cada 6 horas (`workers/rebuild-cron`). Lo que cambie en Notion aparece en máximo 6 horas.
 
-**Qué no se toca.** La identidad visual actual (azul marino, ámbar, Lora + Inter, mucho aire) es sobria y coherente, y la red ya la aprobó. **No se propone cambiar la paleta ni la tipografía.** Solo se propone un tono ámbar más oscuro para *texto* sobre fondos claros, porque el actual no cumple el contraste mínimo (ver A-1). Tampoco se trata la pestaña de Cátedras y ponencias, que está pendiente de definir con la red.
+**Qué no se toca.** La identidad visual actual (azul marino, ámbar, Lora + Inter, mucho aire) es sobria y coherente, y la red ya la aprobó. **No se propone cambiar la paleta ni la tipografía.** Solo se propone un tono ámbar más oscuro para *texto* sobre fondos claros, porque el actual no cumple el contraste mínimo (ver A-1). Tampoco se trata la pestaña de Cátedras y ponencias: la red decidió no volver a publicarla, y los videos de cátedras y conversatorios se presentan en Multimedia (alianza audiovisual con Kavilando).
 
 ---
 
