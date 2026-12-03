@@ -6,6 +6,48 @@ lenguaje no técnico, ver los reportes para la red en [`reportes/`](reportes/).
 
 Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**, **Documentación**.
 
+## Sin publicar
+
+Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
+
+### Agregado
+- Open Graph y tarjeta de X/Twitter: `metadataBase` (`https://redipaz.org`) y `openGraph` en
+  `app/layout.tsx` (imagen por defecto `hero-redipaz.jpg`). Cada noticia define su `openGraph`
+  (`type: 'article'`, invitación como imagen o la imagen por defecto, descripción recortada a 200
+  caracteres). Constantes compartidas en `lib/seo.ts`.
+- `app/sitemap.ts` (páginas del menú + cada noticia, `lastModified` = fecha) y `app/robots.ts`
+  (bloquea `/api/`), ambos con `dynamic = 'force-static'` para el export estático.
+- Enlace «Saltar al contenido» (primer Tab) hacia `<main id="contenido">`, y `scroll-padding-top`
+  para que el encabezado fijo no tape el destino.
+- H1 «Repositorio institucional» en `/repositorio` (antes la página empezaba en H2).
+- Plazo de respuesta en el formulario («como máximo en 5 días hábiles»), debajo del botón y en la
+  pantalla de enviado. Teléfono como enlace `tel:` (`siteInfo.phoneHref`) en Contacto y el footer.
+
+### Cambiado
+- Token `--accent-text` (`#9a5a1e`, 5,2:1 sobre el crema) para el texto ámbar sobre fondos claros:
+  etiquetas superiores, años, números de objetivos y `hover` de enlaces. `--accent` se mantiene en
+  botones, íconos y sobre el azul (footer), donde ya cumple. Contraste mínimo del inicio: 4,96:1
+  (antes 2,43:1).
+- Foco visible global: `:focus-visible` con contorno de 2 px azul (ámbar dentro de `.bg-primary`).
+  Los buscadores y el formulario ya no quitan el contorno (`focus:outline-none`).
+- Tarjeta de noticia sin imagen: fondo azul con «REDIPAZ» y la categoría, en lugar de
+  `placeholder.svg`. El detalle sin imagen no muestra el recuadro vacío de hasta 85vh.
+- Formulario: campos con `text-base` en móvil (evita el zoom de iOS), errores en 14 px con ícono, y
+  foco en el primer campo con error al enviar.
+- «Ver repositorio» de Publicaciones recientes → «Ver todos los libros» (`/produccion`).
+
+### Corregido
+- Menú móvil: cerrado queda `inert` (sus 7 enlaces ya no reciben el foco del teclado sin verse); Esc
+  lo cierra y devuelve el foco al botón; `aria-controls`.
+- «Próximo evento» con fecha pasada (hora de Colombia) se muestra como «Evento pasado»
+  (`markPastEvents()` en `getNoticias()`). Con el rebuild de 6 h, sin tocar Notion.
+- `readTitle()` une los saltos de línea de los títulos de Notion (títulos de libros partidos).
+
+### Eliminado
+- Ícono de Instagram mientras la cuenta no exista: `siteInfo.social.instagram` vacío y el footer
+  filtra las redes sin enlace.
+- `generator: 'v0.app'` de los metadatos.
+
 ## 2026-12-03
 
 ### Agregado

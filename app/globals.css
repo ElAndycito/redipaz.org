@@ -27,6 +27,7 @@
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -64,6 +65,10 @@
   --muted-foreground: oklch(0.5 0.02 255);
   --accent: oklch(0.72 0.13 62);
   --accent-foreground: oklch(0.25 0.03 258);
+  /* Ámbar más oscuro para TEXTO sobre fondos claros: el ámbar de --accent da
+     2,4:1 sobre el crema (WCAG AA pide 4,5:1); este da 5,2:1. Sobre el azul
+     (hero, footer) se sigue usando --accent, que ahí cumple. */
+  --accent-text: #9a5a1e;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.9 0.01 252);
   --input: oklch(0.9 0.01 252);
@@ -90,5 +95,21 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Foco visible para quien navega con teclado: contorno azul de 2 px sobre
+     fondos claros y ámbar sobre las secciones azules. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  .bg-primary :focus-visible {
+    outline-color: var(--accent);
+  }
+
+  /* Que el encabezado fijo no tape el destino del enlace «Saltar al
+     contenido» ni los elementos que reciben foco. */
+  html {
+    scroll-padding-top: 5rem;
   }
 }

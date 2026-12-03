@@ -2,6 +2,13 @@ import type { Metadata, Viewport } from 'next'
 import { Inter, Lora } from 'next/font/google'
 import { SiteNavbar } from '@/components/site-navbar'
 import { SiteFooter } from '@/components/site-footer'
+import {
+  baseOpenGraph,
+  defaultShareImage,
+  siteDescription,
+  siteTitle,
+  siteUrl,
+} from '@/lib/seo'
 import './globals.css'
 
 const inter = Inter({
@@ -17,10 +24,17 @@ const lora = Lora({
 })
 
 export const metadata: Metadata = {
-  title: 'REDIPAZ — Red Interuniversitaria por la Paz',
-  description:
-    'Red académica que agrupa profesores y estudiantes de varias universidades trabajando temas de paz, memoria y academia en América Latina.',
-  generator: 'v0.app',
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    ...baseOpenGraph,
+    title: siteTitle,
+    description: siteDescription,
+    url: '/',
+    images: [defaultShareImage],
+  },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const viewport: Viewport = {
@@ -36,8 +50,17 @@ export default function RootLayout({
   return (
     <html lang="es" className={`light ${inter.variable} ${lora.variable}`}>
       <body className="flex min-h-screen flex-col bg-background font-sans antialiased">
+        {/* Primer elemento con Tab: salta el menú y lleva al contenido. */}
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Saltar al contenido
+        </a>
         <SiteNavbar />
-        <main className="flex-1">{children}</main>
+        <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

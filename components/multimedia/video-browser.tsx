@@ -49,7 +49,7 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Buscar videos por título, descripción o sección…"
             aria-label="Buscar videos"
-            className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+            className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary"
           />
         </div>
         <div className="relative sm:w-64">
@@ -57,7 +57,7 @@ export function VideoBrowser({ videos }: { videos: Video[] }) {
             value={selected}
             onChange={(event) => setSelected(event.target.value)}
             aria-label="Filtrar por sección"
-            className="w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-4 pr-10 text-sm text-foreground focus:border-accent focus:outline-none"
+            className="w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-4 pr-10 text-sm text-foreground focus:border-primary"
           >
             <option value={TODAS}>Todas las secciones</option>
             {allCategories.map((category) => (

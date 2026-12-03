@@ -21,7 +21,7 @@ export function PagePlaceholder({
       </p>
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent-text"
       >
         <ArrowLeft className="size-4" />
         Volver al inicio

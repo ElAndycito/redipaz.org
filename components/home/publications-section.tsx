@@ -15,7 +15,7 @@ export async function PublicationsSection() {
           eyebrow="Producción académica"
           title="Publicaciones recientes"
           description="Libros y obras colectivas de libre acceso, resultado de la investigación de nuestras universidades aliadas."
-          link={{ label: 'Ver repositorio', href: '/repositorio' }}
+          link={{ label: 'Ver todos los libros', href: '/produccion' }}
         />
 
         <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3">

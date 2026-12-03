@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
 import { siteInfo } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 
@@ -27,8 +27,10 @@ function validate(values: { name: string; email: string; message: string }): Err
   return errors
 }
 
+// text-base en móvil: con menos de 16 px, Safari de iPhone hace zoom al
+// enfocar el campo.
 const inputClass =
-  'w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-3 focus:ring-ring/30'
+  'w-full rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground sm:text-sm placeholder:text-muted-foreground focus:border-primary'
 
 export function ContactForm() {
   const [values, setValues] = useState({ name: '', email: '', message: '' })
@@ -39,7 +41,14 @@ export function ContactForm() {
     e.preventDefault()
     const nextErrors = validate(values)
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
+    const firstInvalid = (['name', 'email', 'message'] as const).find((key) => nextErrors[key])
+    if (firstInvalid) {
+      // Lleva el foco al primer campo con error: así quien usa teclado o lector
+      // de pantalla llega directo al mensaje que explica qué corregir.
+      const field = e.currentTarget.elements.namedItem(firstInvalid)
+      if (field instanceof HTMLElement) field.focus()
+      return
+    }
 
     const website = new FormData(e.currentTarget).get('website')
     setStatus('sending')
@@ -64,8 +73,8 @@ export function ContactForm() {
         </h2>
         <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
           Gracias por escribirnos, {values.name.split(' ')[0]}. Te responderemos
-          a <span className="font-medium text-foreground">{values.email}</span> lo
-          antes posible.
+          a <span className="font-medium text-foreground">{values.email}</span> en
+          el menor tiempo posible, como máximo en 5 días hábiles.
         </p>
         <button
           type="button"
@@ -112,7 +121,8 @@ export function ContactForm() {
           className={cn(inputClass, errors.name && 'border-destructive')}
         />
         {errors.name && (
-          <p id="name-error" className="text-xs text-destructive">
+          <p id="name-error" className="flex items-center gap-1.5 text-sm text-destructive">
+            <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
             {errors.name}
           </p>
         )}
@@ -135,7 +145,8 @@ export function ContactForm() {
           className={cn(inputClass, errors.email && 'border-destructive')}
         />
         {errors.email && (
-          <p id="email-error" className="text-xs text-destructive">
+          <p id="email-error" className="flex items-center gap-1.5 text-sm text-destructive">
+            <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
             {errors.email}
           </p>
         )}
@@ -157,7 +168,8 @@ export function ContactForm() {
           className={cn(inputClass, 'resize-y', errors.message && 'border-destructive')}
         />
         {errors.message && (
-          <p id="message-error" className="text-xs text-destructive">
+          <p id="message-error" className="flex items-center gap-1.5 text-sm text-destructive">
+            <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
             {errors.message}
           </p>
         )}
@@ -182,6 +194,10 @@ export function ContactForm() {
         <Send className="size-4" />
         {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
       </button>
+
+      <p className="text-center text-sm text-muted-foreground">
+        Te responderemos en el menor tiempo posible, como máximo en 5 días hábiles.
+      </p>
     </form>
   )
 }

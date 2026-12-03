@@ -14,7 +14,7 @@ export default async function MultimediaPage() {
     <>
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
             Multimedia
           </span>
           <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">
@@ -33,7 +33,7 @@ export default async function MultimediaPage() {
         <section className="bg-muted/40">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+              <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
                 Pódcast
               </span>
               <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
@@ -55,7 +55,7 @@ export default async function MultimediaPage() {
                     <h3 className="font-serif text-lg leading-snug text-foreground text-balance">
                       {episode.title}
                     </h3>
-                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-accent">
+                    <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-accent-text">
                       {episode.show}
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

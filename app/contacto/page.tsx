@@ -10,7 +10,7 @@ export const metadata = {
 
 const contactChannels = [
   { icon: Mail, label: 'Correo', value: siteInfo.email, href: `mailto:${siteInfo.email}` },
-  { icon: Phone, label: 'Teléfono', value: siteInfo.phone, href: null },
+  { icon: Phone, label: 'Teléfono', value: siteInfo.phone, href: siteInfo.phoneHref },
   { icon: MapPin, label: 'Ubicación', value: siteInfo.address, href: null },
 ]
 
@@ -19,7 +19,7 @@ export default function ContactoPage() {
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
             Contáctenos
           </span>
           <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">

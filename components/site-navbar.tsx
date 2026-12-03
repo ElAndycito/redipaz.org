@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -26,6 +26,7 @@ function Logo() {
 export function SiteNavbar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     setOpen(false)
@@ -36,6 +37,18 @@ export function SiteNavbar() {
     return () => {
       document.body.style.overflow = ''
     }
+  }, [open])
+
+  // Esc cierra el menú y devuelve el foco al botón que lo abrió.
+  useEffect(() => {
+    if (!open) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
   }, [open])
 
   const isActive = (href: string) =>
@@ -65,18 +78,23 @@ export function SiteNavbar() {
         </ul>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen((v) => !v)}
           className="inline-flex size-10 items-center justify-center rounded-md text-foreground hover:bg-muted lg:hidden"
           aria-expanded={open}
+          aria-controls="menu-movil"
           aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Menú móvil. Cerrado queda `inert`: invisible y fuera del orden del
+          teclado y de los lectores de pantalla. */}
       <div
+        id="menu-movil"
+        inert={!open}
         className={cn(
           'fixed inset-x-0 top-20 z-40 origin-top border-b border-border bg-background transition-all lg:hidden',
           open

@@ -16,7 +16,7 @@ export function ObjectivesSection() {
             key={objective.id}
             className="flex flex-col gap-3 rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent"
           >
-            <span className="font-serif text-3xl font-bold text-accent">
+            <span className="font-serif text-3xl font-bold text-accent-text">
               {String(index + 1).padStart(2, '0')}
             </span>
             <h3 className="font-serif text-xl font-semibold text-foreground">

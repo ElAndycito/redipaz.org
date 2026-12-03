@@ -18,7 +18,7 @@ export function HistoryTimeline() {
                 aria-hidden="true"
                 className="absolute -left-[calc(1.5rem+7px)] top-1 size-3.5 rounded-full border-2 border-accent bg-background sm:-left-[calc(2rem+7px)]"
               />
-              <span className="font-serif text-2xl font-bold text-accent">
+              <span className="font-serif text-2xl font-bold text-accent-text">
                 {event.year}
               </span>
               <h3 className="mt-1 font-serif text-xl font-semibold text-foreground">

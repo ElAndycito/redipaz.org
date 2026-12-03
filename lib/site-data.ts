@@ -28,6 +28,8 @@ export const siteInfo = {
     'Articulamos profesores y estudiantes de universidades de América Latina para construir conocimiento sobre paz, memoria histórica y reconciliación.',
   email: 'redipazcolombia@gmail.com',
   phone: '+57 305 4784787',
+  // El mismo número para enlaces tel: (sin espacios).
+  phoneHref: 'tel:+573054784787',
   address: 'Medellín, Colombia',
   // Año de creación de REDUNIPAZ, antecedente de la red (ver «Nuestra
   // historia»). Con él se calculan los «Años de trayectoria».
@@ -35,7 +37,8 @@ export const siteInfo = {
   social: {
     twitter: 'https://x.com/RedipazColombia',
     facebook: 'https://www.facebook.com/share/1D3F3ZoyMG/',
-    instagram: 'https://instagram.com',
+    // Vacío mientras la cuenta no exista: el footer oculta las redes sin enlace.
+    instagram: '',
     youtube: 'https://youtube.com/@redinteruniversitariaporla735?si=T4W_VfHCjCWx_aY0',
   },
 }

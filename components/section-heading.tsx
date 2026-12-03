@@ -18,7 +18,7 @@ export function SectionHeading({
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+          <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
             {eyebrow}
           </span>
         ) : null}
@@ -35,7 +35,7 @@ export function SectionHeading({
       {link ? (
         <Link
           href={link.href}
-          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:text-accent"
+          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:text-accent-text"
         >
           {link.label}
           <ArrowUpRight className="size-4" />

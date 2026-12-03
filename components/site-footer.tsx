@@ -15,7 +15,7 @@ const socials = [
   { label: 'Facebook', href: siteInfo.social.facebook, Icon: FacebookIcon },
   { label: 'Instagram', href: siteInfo.social.instagram, Icon: InstagramIcon },
   { label: 'YouTube', href: siteInfo.social.youtube, Icon: YoutubeIcon },
-]
+].filter((social) => social.href)
 
 export function SiteFooter() {
   return (
@@ -73,7 +73,9 @@ export function SiteFooter() {
             </li>
             <li className="flex items-start gap-2.5">
               <Phone className="mt-0.5 size-4 shrink-0 text-accent" />
-              <span>{siteInfo.phone}</span>
+              <a href={siteInfo.phoneHref} className="hover:text-primary-foreground">
+                {siteInfo.phone}
+              </a>
             </li>
           </ul>
         </div>

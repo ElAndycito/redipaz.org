@@ -37,7 +37,7 @@ export function RepositoryBrowser({
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Buscar informes y documentos por título o año…"
         aria-label="Buscar en el repositorio"
-        className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+        className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary"
       />
     </div>
   )
@@ -45,13 +45,26 @@ export function RepositoryBrowser({
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Repositorio"
-          title="Informes de gestión"
-          description="Rendición de cuentas anual de la red: actividades, publicaciones, alianzas y balances de cada año desde su fundación."
-        />
+        <div className="max-w-2xl">
+          <span className="text-sm font-semibold uppercase tracking-widest text-accent-text">
+            Repositorio
+          </span>
+          <h1 className="mt-2 font-serif text-4xl font-bold tracking-tight text-foreground text-balance sm:text-5xl">
+            Repositorio institucional
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
+            Informes de gestión, estatutos y convenios de la red, en acceso abierto.
+          </p>
+        </div>
 
         {searchBox}
+
+        <div className="mt-14">
+          <SectionHeading
+            title="Informes de gestión"
+            description="Rendición de cuentas anual de la red: actividades, publicaciones, alianzas y balances de cada año desde su fundación."
+          />
+        </div>
 
         {annualReports.length === 0 ? (
           <p className="mt-10 rounded-xl border border-dashed border-border py-16 text-center text-sm text-muted-foreground">

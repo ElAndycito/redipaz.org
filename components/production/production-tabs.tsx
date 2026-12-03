@@ -106,7 +106,7 @@ export function ProductionTabs({
               }}
               placeholder="Buscar por título, autor o publicación…"
               aria-label="Buscar artículos y memorias"
-              className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none"
+              className="w-full rounded-lg border border-border bg-card py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary"
             />
           </div>
           {filteredArticles.length === 0 ? (
@@ -142,7 +142,7 @@ export function ProductionTabs({
                 {article.url ? (
                   <Link
                     href={article.url}
-                    className="inline-flex shrink-0 items-center gap-1 pt-1 text-sm font-semibold text-primary hover:text-accent"
+                    className="inline-flex shrink-0 items-center gap-1 pt-1 text-sm font-semibold text-primary hover:text-accent-text"
                   >
                     Leer
                     <ArrowUpRight className="size-4" />

@@ -17,7 +17,7 @@ export function PublicationCard({ book }: { book: Book }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-1 pt-4">
-        <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+        <span className="text-xs font-semibold uppercase tracking-wider text-accent-text">
           {book.year}
         </span>
         <h3 className="font-serif text-base leading-snug text-foreground text-balance">
@@ -28,7 +28,7 @@ export function PublicationCard({ book }: { book: Book }) {
         {book.downloadUrl ? (
           <Link
             href={book.downloadUrl}
-            className="mt-auto inline-flex w-fit items-center gap-1.5 pt-3 text-sm font-semibold text-primary hover:text-accent"
+            className="mt-auto inline-flex w-fit items-center gap-1.5 pt-3 text-sm font-semibold text-primary hover:text-accent-text"
           >
             <Download className="size-4" />
             Descargar

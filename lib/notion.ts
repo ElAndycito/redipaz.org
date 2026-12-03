@@ -126,7 +126,11 @@ type Properties = PageObjectResponse['properties']
 
 function readTitle(props: Properties, name: string): string {
   const prop = props[name]
-  if (prop?.type === 'title') return prop.title.map((t) => t.plain_text).join('').trim()
+  // Los títulos copiados a Notion a veces traen saltos de línea: se unen en
+  // una sola línea para que no se partan en las tarjetas.
+  if (prop?.type === 'title') {
+    return prop.title.map((t) => t.plain_text).join('').replace(/\s+/g, ' ').trim()
+  }
   return ''
 }
 
@@ -346,7 +350,7 @@ function toAliados(pages: PageObjectResponse[]): Partner[] {
   const aliados = pages
     .map((page) => {
       const props = page.properties
-      const name = readTitle(props, 'Name').replace(/\s+/g, ' ')
+      const name = readTitle(props, 'Name')
       return {
         partner: {
           id: page.id,
@@ -424,12 +428,29 @@ async function withFallback<T>(
   }
 }
 
+// Fecha de hoy en Colombia (YYYY-MM-DD), sin importar la zona del servidor.
+function todayInColombia(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date())
+}
+
+// El tipo se elige a mano en Notion y nadie lo cambia cuando el evento ocurre:
+// un «Próximo evento» cuya fecha ya pasó se muestra como «Evento pasado». Con
+// el rebuild cada 6 horas, el cambio llega a más tardar 6 horas después.
+function markPastEvents(items: NewsItem[]): NewsItem[] {
+  const today = todayInColombia()
+  return items.map((item) =>
+    item.type === 'proximo-evento' && item.date && item.date.slice(0, 10) < today
+      ? { ...item, type: 'evento-pasado' }
+      : item,
+  )
+}
+
 let noticiasPromise: Promise<NewsItem[]> | null = null
 export function getNoticias(): Promise<NewsItem[]> {
   if (!noticiasPromise) {
     noticiasPromise = withFallback('noticias', mockNewsItems, toNewsItems, [
       { property: 'Fecha', direction: 'descending' },
-    ])
+    ]).then(markPastEvents)
   }
   return noticiasPromise
 }
