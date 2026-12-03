@@ -2,15 +2,17 @@
 /**
  * verificar-notion.mjs
  *
- * Verifica que las 4 bases de datos de Notion existan, sean accesibles por la
- * integración y tengan el esquema (propiedades y tipos) que espera el
- * importador. No modifica nada: solo lectura.
+ * Verifica que las bases de datos de Notion existan, sean accesibles por la
+ * integración y tengan el esquema (propiedades y tipos) que espera el sitio.
+ * No modifica nada: solo lectura.
  *
  * Uso:
  *   node scripts/verificar-notion.mjs
  *
  * Requiere en .env.local: NOTION_TOKEN, NOTION_DB_NOTICIAS,
  * NOTION_DB_PRODUCCION, NOTION_DB_MULTIMEDIA, NOTION_DB_REPOSITORIO.
+ * Opcional: NOTION_DB_ALIADOS (si está vacía, el sitio usa la lista de
+ * respaldo de lib/site-data.ts y aquí solo se avisa).
  */
 
 import fs from "node:fs";
@@ -39,6 +41,7 @@ const BASES = [
   { variable: "NOTION_DB_PRODUCCION", nombre: "Producción Académica", id: process.env.NOTION_DB_PRODUCCION ?? "" },
   { variable: "NOTION_DB_MULTIMEDIA", nombre: "Multimedia", id: process.env.NOTION_DB_MULTIMEDIA ?? "" },
   { variable: "NOTION_DB_REPOSITORIO", nombre: "Repositorio", id: process.env.NOTION_DB_REPOSITORIO ?? "" },
+  { variable: "NOTION_DB_ALIADOS", nombre: "Aliados", id: process.env.NOTION_DB_ALIADOS ?? "", opcional: true },
 ];
 
 // Esquema esperado por el importador: propiedad -> tipo en Notion.
@@ -93,6 +96,18 @@ const ESPERADO = {
     },
     opciones: { Tipo: ["Informe anual", "Documento base"] },
   },
+  Aliados: {
+    props: {
+      Name: "title",
+      Sigla: "rich_text",
+      País: "select",
+      "Sitio web": "url",
+      Logo: "url",
+      Orden: "number",
+      Publicado: "checkbox",
+    },
+    opciones: {},
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -109,7 +124,9 @@ function revisarPrecondiciones() {
     ok = false;
   }
   for (const b of BASES) {
-    if (!b.id) {
+    if (!b.id && b.opcional) {
+      console.log(`· ${b.variable} está vacío: se omite la base «${b.nombre}» (el sitio usa su lista de respaldo).`);
+    } else if (!b.id) {
       console.error(`✗ ${b.variable} está vacío en .env.local`);
       ok = false;
     } else if (!/^[0-9a-f]{32}$/i.test(b.id.replace(/-/g, ""))) {
@@ -171,6 +188,7 @@ async function main() {
 
   let todoBien = true;
   for (const base of BASES) {
+    if (!base.id && base.opcional) continue;
     console.log(`\n=== ${base.nombre} ===`);
     const { error, esquema } = await obtenerEsquema(base);
     if (error) {
@@ -192,7 +210,7 @@ async function main() {
   }
 
   console.log("\n" + (todoBien
-    ? "TODO LISTO: las 4 bases están accesibles y con el esquema esperado."
+    ? "TODO LISTO: las bases configuradas están accesibles y con el esquema esperado."
     : "HAY AJUSTES PENDIENTES: revisá los ✗ de arriba."));
   process.exit(todoBien ? 0 : 1);
 }

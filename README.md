@@ -57,6 +57,7 @@ y tienen copia en este repositorio:
 - [Cómo publicar un evento](docs/guia-publicar-evento.md)
 - [Cómo subir un documento al Repositorio](docs/guia-subir-documento.md)
 - [Cómo subir un libro a Producción Académica](docs/guia-subir-libro.md)
+- [Cómo agregar una institución aliada](docs/guia-agregar-aliado.md)
 
 ## Stack técnico
 
@@ -83,6 +84,7 @@ NOTION_DB_NOTICIAS=
 NOTION_DB_PRODUCCION=
 NOTION_DB_MULTIMEDIA=
 NOTION_DB_REPOSITORIO=
+NOTION_DB_ALIADOS=
 ```
 
 Sin estas variables el sitio funciona con el contenido de muestra.
@@ -92,9 +94,25 @@ Sin estas variables el sitio funciona con el contenido de muestra.
 El sitio se despliega con **Cloudflare Workers Builds** conectado a este repositorio:
 
 - Build: `pnpm run build`. Deploy: `npx wrangler deploy`, que usa `wrangler.jsonc`.
-- Variables de build en Cloudflare: las cinco de Notion, más `NODE_VERSION` y `PNPM_VERSION`.
+- Variables de build en Cloudflare: las seis de Notion, más `NODE_VERSION` y `PNPM_VERSION`.
 - El Worker del cron se despliega aparte desde `workers/rebuild-cron`, con el secreto
   `DEPLOY_HOOK_URL`.
+
+### Base de instituciones aliadas
+
+Las instituciones aliadas (Inicio y Quiénes Somos) y la cifra «Instituciones aliadas» salen de
+la base **Aliados** de Notion. Mientras `NOTION_DB_ALIADOS` no esté definida, el sitio usa la
+lista `partners` de `lib/site-data.ts` (también en Cloudflare: esta base no hace fallar el
+build si falta su variable). Para activarla, una sola vez:
+
+1. En Notion, dentro de *REDIPAZ — Contenido del sitio*, crea una base vacía llamada
+   **Aliados** y conéctala a la integración (⋯ → *Conexiones*).
+2. Copia su ID en `NOTION_DB_ALIADOS` de `.env.local`.
+3. Corre `node scripts/importar-aliados.mjs --simular` para ver qué hará, y luego sin
+   `--simular`: crea las columnas que falten y carga las 17 instituciones actuales con su orden.
+4. Comprueba con `node scripts/verificar-notion.mjs`.
+5. Agrega `NOTION_DB_ALIADOS` a las variables de build en Cloudflare. Desde el siguiente
+   build, el sitio lee la base.
 
 ## Estructura
 

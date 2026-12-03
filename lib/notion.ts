@@ -16,12 +16,14 @@ import {
   baseDocuments as mockBaseDocuments,
   books as mockBooks,
   newsItems as mockNewsItems,
+  partners as mockPartners,
   spotifyEmbeds as mockSpotifyEmbeds,
   videos as mockVideos,
   type Article,
   type Book,
   type NewsItem,
   type NewsType,
+  type Partner,
   type Report,
   type SpotifyEmbed,
   type Video,
@@ -33,6 +35,7 @@ const DB_IDS = {
   produccion: process.env.NOTION_DB_PRODUCCION,
   multimedia: process.env.NOTION_DB_MULTIMEDIA,
   repositorio: process.env.NOTION_DB_REPOSITORIO,
+  aliados: process.env.NOTION_DB_ALIADOS,
 } as const
 
 type DbKey = keyof typeof DB_IDS
@@ -339,6 +342,38 @@ function toRepositorio(pages: PageObjectResponse[]): {
   return { annualReports, baseDocuments }
 }
 
+function toAliados(pages: PageObjectResponse[]): Partner[] {
+  const aliados = pages
+    .map((page) => {
+      const props = page.properties
+      const name = readTitle(props, 'Name').replace(/\s+/g, ' ')
+      return {
+        partner: {
+          id: page.id,
+          name,
+          shortName: readRichText(props, 'Sigla') || name,
+          country: readSelect(props, 'País'),
+          href: readUrl(props, 'Sitio web'),
+          logo: readUrl(props, 'Logo') || undefined,
+        } satisfies Partner,
+        order: readNumber(props, 'Orden'),
+      }
+    })
+    .filter(({ partner }) => partner.name)
+
+  // Por «Orden» (los que no tienen van al final) y luego por nombre.
+  aliados.sort((a, b) => {
+    if (a.order !== b.order) {
+      if (a.order === null) return 1
+      if (b.order === null) return -1
+      return a.order - b.order
+    }
+    return a.partner.name.localeCompare(b.partner.name, 'es')
+  })
+
+  return aliados.map(({ partner }) => partner)
+}
+
 // -----------------------------------------------------------------------------
 // Public API (memoizada a nivel módulo para el build)
 // -----------------------------------------------------------------------------
@@ -348,9 +383,20 @@ async function withFallback<T>(
   fallback: T,
   fetcher: (pages: PageObjectResponse[]) => T,
   sorts?: Sort[],
+  // Base agregada después del lanzamiento: si su variable aún no existe en
+  // Cloudflare, el build usa el respaldo en lugar de fallar. Un error al
+  // consultarla sí detiene el build, como en las demás bases.
+  optional = false,
 ): Promise<T> {
   const notion = getClient()
   const databaseId = DB_IDS[dbKey]
+  if (notion && !databaseId && optional) {
+    warnOnce(
+      `db-${dbKey}`,
+      `Falta la variable de entorno para la base «${dbKey}»; se usa el contenido de respaldo.`,
+    )
+    return fallback
+  }
   if (!notion || !databaseId) {
     if (REQUIRE_NOTION) {
       throw new Error(`[notion] Falta NOTION_TOKEN o el ID de la base «${dbKey}».`)
@@ -428,4 +474,12 @@ export function getRepositorio(): Promise<Repositorio> {
     )
   }
   return repositorioPromise
+}
+
+let aliadosPromise: Promise<Partner[]> | null = null
+export function getAliados(): Promise<Partner[]> {
+  if (!aliadosPromise) {
+    aliadosPromise = withFallback('aliados', mockPartners, toAliados, undefined, true)
+  }
+  return aliadosPromise
 }

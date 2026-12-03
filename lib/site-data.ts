@@ -244,13 +244,16 @@ export const books: Book[] = [
 export type Stat = {
   value: string
   label: string
+  // 'aliados': el valor se calcula con la cantidad de instituciones
+  // publicadas en Notion, para que la cifra no se desfase de la lista.
+  source?: 'aliados'
 }
 
 export const stats: Stat[] = [
   { value: '29', label: 'Años de trayectoria' },
   { value: '120+', label: 'Eventos académicos' },
   { value: '90+', label: 'Publicaciones' },
-  { value: '15', label: 'Universidades aliadas' },
+  { value: '', label: 'Instituciones aliadas', source: 'aliados' },
 ]
 
 // -----------------------------------------------------------------------------
@@ -260,10 +263,14 @@ export type Partner = {
   name: string
   shortName: string
   country: string
+  // Vacío si la institución no tiene sitio web: la tarjeta no es enlace.
   href: string
   logo?: string
 }
 
+// Respaldo de la base «Aliados» de Notion (ver lib/notion.ts). También es la
+// fuente de scripts/importar-aliados.mjs, que carga esta lista en Notion: si
+// cambias el formato de las líneas, revisa ese script.
 // Instituciones de la red según el sitio anterior (captura final de sept. 2026)
 export const partners: Partner[] = [
   { id: 'p1', name: 'Universidad Autónoma Latinoamericana', shortName: 'UNAULA', country: 'Colombia', href: 'https://www.unaula.edu.co', logo: '/images/aliados/unaula.jpg' },
