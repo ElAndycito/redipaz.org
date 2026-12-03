@@ -1,12 +1,30 @@
 # Changelog
 
-Registro técnico de los cambios del sitio redipaz.org, del más reciente al más antiguo. El sitio no
-usa versiones: cada fecha corresponde a lo que llegó a `main` ese día. Para la explicación en
-lenguaje no técnico, ver los reportes para la red en [`reportes/`](reportes/).
+Registro técnico de los cambios del sitio redipaz.org, de la versión más reciente a la más antigua.
+Cada versión agrupa un conjunto de cambios que se publicó junto; sus fechas son las de los commits
+en `main`. Para la explicación en lenguaje no técnico, ver los reportes para la red en
+[`reportes/`](reportes/).
 
-Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**, **Documentación**.
+Numeración: `0.x`, desarrollo antes de la publicación; `1.0`, el sitio en redipaz.org; cada
+`1.x` siguiente, un grupo de mejoras publicado. Categorías: **Agregado**, **Cambiado**,
+**Corregido**, **Eliminado**, **Documentación**.
 
-## Sin publicar
+## Versiones
+
+| Versión | Fechas | Qué incluye |
+| --- | --- | --- |
+| [1.7.0](#170--3-de-diciembre-de-2026) | 3 dic 2026 | Componentes comunes y accesibilidad (bloque 4 de la auditoría) |
+| [1.6.0](#160--3-de-diciembre-de-2026) | 3 dic 2026 | Alianza audiovisual con Kavilando, Multimedia paginado, imágenes optimizadas (bloque 2) |
+| [1.5.0](#150--3-de-diciembre-de-2026) | 3 dic 2026 | Accesibilidad, contenido y SEO (bloque 1 de la auditoría) |
+| [1.4.0](#140--3-de-diciembre-de-2026) | 3 dic 2026 | Auditoría UI/UX, instituciones aliadas desde Notion, cifras automáticas |
+| [1.3.0](#130--2-de-diciembre-de-2026) | 2 dic 2026 | Retiro de «Cátedras y ponencias», datos frescos de Notion, guía de libros |
+| [1.2.0](#120--23-al-24-de-noviembre-de-2026) | 23–24 nov 2026 | Nuevas instituciones aliadas y guías para el equipo |
+| [1.1.0](#110--8-al-9-de-noviembre-de-2026) | 8–9 nov 2026 | Actualización automática, formulario de contacto y correcciones |
+| [1.0.0](#100--2-al-5-de-noviembre-de-2026) | 2–5 nov 2026 | Publicación en redipaz.org (exportación estática en Cloudflare) |
+| [0.2.0](#020--4-al-21-de-octubre-de-2026) | 4–21 oct 2026 | Migración del contenido histórico a Notion y contenido real de la red |
+| [0.1.0](#010--9-al-22-de-septiembre-de-2026) | 9–22 sep 2026 | Sitio inicial: diseño y páginas |
+
+## 1.7.0 — 3 de diciembre de 2026
 
 Bloque 4 de la auditoría: pulido, accesibilidad y mantenimiento.
 
@@ -50,7 +68,7 @@ Bloque 4 de la auditoría: pulido, accesibilidad y mantenimiento.
   En CI nunca se publican (`REQUIRE_NOTION`).
 - Imagen del hero a 1920 px: no hay un original más grande que el actual (1100 px).
 
-## 2026-12-03 (bloque 2 y alianza con Kavilando)
+## 1.6.0 — 3 de diciembre de 2026
 
 Bloque 2 de la auditoría (rendimiento) y alianza audiovisual con Kavilando.
 
@@ -80,7 +98,7 @@ Bloque 2 de la auditoría (rendimiento) y alianza audiovisual con Kavilando.
 - Guía de eventos: tamaño recomendado de la imagen (1400 px, 500 KB) y que el «Evento pasado» ya es
   automático. Guía de libros: tamaño recomendado de la portada (1000 px, 300 KB).
 
-## 2026-12-03 (bloque 1 de la auditoría)
+## 1.5.0 — 3 de diciembre de 2026
 
 Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
 
@@ -122,19 +140,15 @@ Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
   filtra las redes sin enlace.
 - `generator: 'v0.app'` de los metadatos.
 
-## 2026-12-03
+## 1.4.0 — 3 de diciembre de 2026
+
+Auditoría UI/UX del sitio, instituciones aliadas administradas desde Notion y cifras del inicio
+calculadas solas.
 
 ### Agregado
 - «Años de trayectoria» se calcula en cada build: `new Date().getFullYear() - siteInfo.foundedYear`
   (`foundedYear: 1997`, creación de REDUNIPAZ). `Stat.source` acepta `'aliados' | 'trayectoria'`
   y `StatsBand` resuelve el valor con `valueOf()`. Cambia sola el 1 de enero con el rebuild de 6 h.
-
-### Documentación
-- `CHANGELOG.md` (este archivo) y `reportes/` con el reporte de avances para los docentes.
-
-## 2026-12-03
-
-### Agregado
 - Base de Notion **Aliados** (`NOTION_DB_ALIADOS`) para que la red administre las instituciones
   aliadas. Columnas: `Name` (título), `Sigla`, `País` (select), `Sitio web`, `Logo` (URL), `Orden`
   (número) y `Publicado` (checkbox).
@@ -162,8 +176,11 @@ Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
   implementado.
 - `docs/guia-agregar-aliado.md` y, en el README, los pasos de activación de la base Aliados y la
   sexta variable de Notion en Cloudflare.
+- `CHANGELOG.md` (este archivo) y `reportes/` con el reporte de avances para los docentes.
 
-## 2026-12-02
+## 1.3.0 — 2 de diciembre de 2026
+
+Ajustes de contenido acordados con la red y datos siempre frescos desde Notion.
 
 ### Eliminado
 - Pestaña «Cátedras y ponencias» de Producción Académica (`ProductionTabs`), junto con su lectura en
@@ -177,13 +194,9 @@ Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
 ### Documentación
 - Guías con carpetas por sección en R2 (`imagenes/…`, `documentos/…`) y `docs/guia-subir-libro.md`.
 
-## 2026-11-24
+## 1.2.0 — 23 al 24 de noviembre de 2026
 
-### Documentación
-- README con la arquitectura actual (export estático, Notion, R2, Workers) y la historia de la
-  migración desde el sitio anterior.
-
-## 2026-11-23
+Nuevas instituciones aliadas y primeras guías para que el equipo publique sin el desarrollador.
 
 ### Agregado
 - Dos instituciones aliadas: Universidad Pedagógica Nacional y Politécnico Colombiano Jaime Isaza
@@ -191,10 +204,19 @@ Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
 
 ### Documentación
 - `docs/guia-publicar-evento.md` y `docs/guia-subir-documento.md` (copias de las guías de Notion).
+- README con la arquitectura actual (export estático, Notion, R2, Workers) y la historia de la
+  migración desde el sitio anterior.
 
-## 2026-11-09
+## 1.1.0 — 8 al 9 de noviembre de 2026
+
+Primeros ajustes con el sitio ya publicado: actualización automática desde Notion, formulario de
+contacto real y correcciones de Noticias.
 
 ### Agregado
+- Worker `workers/rebuild-cron`: llama al deploy hook de Cloudflare (`DEPLOY_HOOK_URL`) con cron
+  `0 5,11,17,23 * * *` (UTC), es decir 12 a. m., 6 a. m., 12 p. m. y 6 p. m. en Colombia.
+- `REQUIRE_NOTION`: en CI, si falta `NOTION_TOKEN`, el ID de una base o falla una consulta, el build
+  lanza un error en lugar de publicar los datos de muestra. Sigue publicada la última versión buena.
 - Formulario de contacto funcional. `workers/site/index.js` atiende `POST /api/contacto`
   (`assets.run_worker_first: ["/api/*"]`) y envía el correo con Cloudflare Email Routing
   (binding `send_email` `CONTACT_EMAIL`), de `formulario@redipaz.org` a `redipazcolombia@gmail.com`,
@@ -205,31 +227,27 @@ Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
 
 ### Corregido
 - Paginación de ancho fijo: siempre 7 casillas (`1 … 4 5 6 … 47`), así las flechas no se mueven.
-
-## 2026-11-08
-
-### Agregado
-- Worker `workers/rebuild-cron`: llama al deploy hook de Cloudflare (`DEPLOY_HOOK_URL`) con cron
-  `0 5,11,17,23 * * *` (UTC), es decir 12 a. m., 6 a. m., 12 p. m. y 6 p. m. en Colombia.
-- `REQUIRE_NOTION`: en CI, si falta `NOTION_TOKEN`, el ID de una base o falla una consulta, el build
-  lanza un error en lugar de publicar los datos de muestra. Sigue publicada la última versión buena.
-
-### Corregido
 - Paginación compacta, arriba del contenido y sin desborde horizontal en móvil (Noticias y
   Artículos). Tarjetas del Repositorio sin desborde con títulos largos.
 - `formatDate()` formatea en UTC: la lista y el detalle mostraban días distintos por la diferencia
   entre el servidor y el navegador (UTC−5).
 - Detalle de noticia: el resumen se divide en párrafos (`\n+`), justificados con `hyphens-auto`.
 
-## 2026-11-02 / 2026-11-05
+## 1.0.0 — 2 al 5 de noviembre de 2026
+
+Publicación del sitio en redipaz.org.
 
 ### Cambiado
 - Exportación estática (`output: 'export'`, carpeta `out/`) y despliegue en Cloudflare Workers con
   `wrangler.jsonc` (assets estáticos + Worker). `images.unoptimized: true`.
 
-## 2026-10-16 al 2026-10-21
+## 0.2.0 — 4 al 21 de octubre de 2026
+
+Migración del contenido histórico del sitio anterior y contenido real de la red.
 
 ### Agregado
+- Extracción de los enlaces y recursos del sitio anterior (scripts de scraping, limpieza y
+  resolución de enlaces en `scripts/`), base de la migración.
 - Integración con Notion (`lib/notion.ts`, `@notionhq/client`): bases Noticias y Eventos, Producción
   Académica, Multimedia y Repositorio, con respaldo en `lib/site-data.ts`. Importación del contenido
   histórico del sitio anterior (711 páginas) con `scripts/importar-notion.mjs`.
@@ -241,7 +259,9 @@ Bloque 1 de la auditoría (`docs/auditoria-ui-ux.md`): críticos y quick wins.
 ### Cambiado
 - Contenido real: estadísticas, línea de tiempo, misión, visión, objetivos y datos de contacto.
 
-## 2026-09-09 al 2026-09-22
+## 0.1.0 — 9 al 22 de septiembre de 2026
+
+Diseño y primeras páginas del sitio nuevo.
 
 ### Agregado
 - Sitio inicial (generado con v0 y reestructurado): Inicio, Quiénes Somos, Noticias y Eventos (con
