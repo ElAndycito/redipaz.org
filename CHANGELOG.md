@@ -1,0 +1,133 @@
+# Changelog
+
+Registro técnico de los cambios del sitio redipaz.org, del más reciente al más antiguo. El sitio no
+usa versiones: cada fecha corresponde a lo que llegó a `main` ese día. Para la explicación en
+lenguaje no técnico, ver los reportes para la red en [`reportes/`](reportes/).
+
+Categorías: **Agregado**, **Cambiado**, **Corregido**, **Eliminado**, **Documentación**.
+
+## Sin publicar
+
+### Agregado
+- «Años de trayectoria» se calcula en cada build: `new Date().getFullYear() - siteInfo.foundedYear`
+  (`foundedYear: 1997`, creación de REDUNIPAZ). `Stat.source` acepta `'aliados' | 'trayectoria'`
+  y `StatsBand` resuelve el valor con `valueOf()`. Cambia sola el 1 de enero con el rebuild de 6 h.
+
+### Documentación
+- `CHANGELOG.md` (este archivo) y `reportes/` con el reporte de avances para los docentes.
+
+## 2026-12-03
+
+### Agregado
+- Base de Notion **Aliados** (`NOTION_DB_ALIADOS`) para que la red administre las instituciones
+  aliadas. Columnas: `Name` (título), `Sigla`, `País` (select), `Sitio web`, `Logo` (URL), `Orden`
+  (número) y `Publicado` (checkbox).
+- `getAliados()` y `toAliados()` en `lib/notion.ts`: ordena por `Orden` (vacíos al final) y luego
+  por nombre (`localeCompare('es')`). Respaldo: `partners` de `lib/site-data.ts`.
+- `withFallback()` acepta `optional`: si falta la variable de una base opcional, usa el respaldo
+  aunque el build corra en CI (`CI`/`WORKERS_CI`). Un error al consultarla sí detiene el build, como
+  en las demás bases. Solo Aliados es opcional.
+- `scripts/importar-aliados.mjs` (`--simular`): crea las columnas que falten, renombra la columna de
+  título a `Name` y carga `partners` en la base (orden de 10 en 10, idempotente por nombre). Lee la
+  lista desde `lib/site-data.ts` por expresión regular: mantener una institución por línea.
+- `scripts/verificar-notion.mjs` revisa también la base Aliados (opcional: si la variable está vacía,
+  solo avisa).
+
+### Cambiado
+- `PartnersSection` y `StatsBand` son componentes de servidor asíncronos que leen `getAliados()`.
+  La cifra «Instituciones aliadas» (antes «Universidades aliadas: 15», fijo) se calcula con
+  `aliados.length`.
+- Tarjeta de aliado sin `href`: se muestra como `div`, sin enlace. Sin país: no muestra esa línea.
+- La descripción de «Instituciones aliadas» ya no dice «de Colombia» (el alcance es latinoamericano).
+
+### Documentación
+- `docs/auditoria-ui-ux.md`: auditoría UI/UX (escritorio y móvil 375 px) con puntuaciones, hallazgos
+  por sección, top 10, plan en 3 fases y checklist de publicación. P-1 (aliados editables) quedó
+  implementado.
+- `docs/guia-agregar-aliado.md` y, en el README, los pasos de activación de la base Aliados y la
+  sexta variable de Notion en Cloudflare.
+
+## 2026-12-02
+
+### Eliminado
+- Pestaña «Cátedras y ponencias» de Producción Académica (`ProductionTabs`), junto con su lectura en
+  `lib/notion.ts` y sus datos de muestra. Pendiente de definir con la red cómo volver a presentarla
+  (probablemente con videos de YouTube).
+
+### Corregido
+- `pnpm build` borra `.next/cache/fetch-cache` antes de `next build`. Sin esto, el build podía
+  reutilizar respuestas de Notion en caché y publicar datos viejos.
+
+### Documentación
+- Guías con carpetas por sección en R2 (`imagenes/…`, `documentos/…`) y `docs/guia-subir-libro.md`.
+
+## 2026-11-24
+
+### Documentación
+- README con la arquitectura actual (export estático, Notion, R2, Workers) y la historia de la
+  migración desde el sitio anterior.
+
+## 2026-11-23
+
+### Agregado
+- Dos instituciones aliadas: Universidad Pedagógica Nacional y Politécnico Colombiano Jaime Isaza
+  Cadavid, con logos en `public/images/aliados/`.
+
+### Documentación
+- `docs/guia-publicar-evento.md` y `docs/guia-subir-documento.md` (copias de las guías de Notion).
+
+## 2026-11-09
+
+### Agregado
+- Formulario de contacto funcional. `workers/site/index.js` atiende `POST /api/contacto`
+  (`assets.run_worker_first: ["/api/*"]`) y envía el correo con Cloudflare Email Routing
+  (binding `send_email` `CONTACT_EMAIL`), de `formulario@redipaz.org` a `redipazcolombia@gmail.com`,
+  con `replyTo` = quien escribe.
+- Antispam: campo trampa `website` (si viene lleno se responde `ok` sin enviar) y límite por IP con
+  el binding `ratelimits` `CONTACT_LIMITER` (3 envíos por minuto → `429`). Validación en el servidor
+  de nombre, correo y longitud del mensaje.
+
+### Corregido
+- Paginación de ancho fijo: siempre 7 casillas (`1 … 4 5 6 … 47`), así las flechas no se mueven.
+
+## 2026-11-08
+
+### Agregado
+- Worker `workers/rebuild-cron`: llama al deploy hook de Cloudflare (`DEPLOY_HOOK_URL`) con cron
+  `0 5,11,17,23 * * *` (UTC), es decir 12 a. m., 6 a. m., 12 p. m. y 6 p. m. en Colombia.
+- `REQUIRE_NOTION`: en CI, si falta `NOTION_TOKEN`, el ID de una base o falla una consulta, el build
+  lanza un error en lugar de publicar los datos de muestra. Sigue publicada la última versión buena.
+
+### Corregido
+- Paginación compacta, arriba del contenido y sin desborde horizontal en móvil (Noticias y
+  Artículos). Tarjetas del Repositorio sin desborde con títulos largos.
+- `formatDate()` formatea en UTC: la lista y el detalle mostraban días distintos por la diferencia
+  entre el servidor y el navegador (UTC−5).
+- Detalle de noticia: el resumen se divide en párrafos (`\n+`), justificados con `hyphens-auto`.
+
+## 2026-11-02 / 2026-11-05
+
+### Cambiado
+- Exportación estática (`output: 'export'`, carpeta `out/`) y despliegue en Cloudflare Workers con
+  `wrangler.jsonc` (assets estáticos + Worker). `images.unoptimized: true`.
+
+## 2026-10-16 al 2026-10-21
+
+### Agregado
+- Integración con Notion (`lib/notion.ts`, `@notionhq/client`): bases Noticias y Eventos, Producción
+  Académica, Multimedia y Repositorio, con respaldo en `lib/site-data.ts`. Importación del contenido
+  histórico del sitio anterior (711 páginas) con `scripts/importar-notion.mjs`.
+- Instituciones reales de la red con logos; imágenes oficiales (logo, banner, favicon).
+- Buscadores en Artículos y memorias, Multimedia y Repositorio; filtro por sección en Multimedia.
+- Detalle de noticia con la invitación completa (`object-contain`, máx. 85vh).
+- Crédito del autor en el footer.
+
+### Cambiado
+- Contenido real: estadísticas, línea de tiempo, misión, visión, objetivos y datos de contacto.
+
+## 2026-09-09 al 2026-09-22
+
+### Agregado
+- Sitio inicial (generado con v0 y reestructurado): Inicio, Quiénes Somos, Noticias y Eventos (con
+  detalle `/noticias/[slug]`), Producción Académica, Multimedia, Repositorio y Contáctenos. Navbar y
+  footer centralizados en el layout.
