@@ -95,7 +95,7 @@ const ESPERADO = {
       Tamaño: "rich_text",
       Publicado: "checkbox",
     },
-    opciones: { Tipo: ["Informe anual", "Documento base"] },
+    opciones: { Tipo: ["Informe anual", "Convenio marco", "Convenio específico", "Otros documentos de interés"] },
   },
   Aliados: {
     props: {

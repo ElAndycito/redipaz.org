@@ -11,12 +11,12 @@
 import { Client, isFullPage } from '@notionhq/client'
 import type { PageObjectResponse } from '@notionhq/client/build/src/api-endpoints'
 import {
-  annualReports as mockAnnualReports,
   articles as mockArticles,
-  baseDocuments as mockBaseDocuments,
   books as mockBooks,
   newsItems as mockNewsItems,
   partners as mockPartners,
+  repository as mockRepository,
+  repositorySections,
   spotifyEmbeds as mockSpotifyEmbeds,
   videos as mockVideos,
   type Article,
@@ -25,6 +25,7 @@ import {
   type NewsType,
   type Partner,
   type Report,
+  type Repository,
   type SpotifyEmbed,
   type Video,
 } from '@/lib/site-data'
@@ -320,31 +321,26 @@ function toMultimedia(pages: PageObjectResponse[]): {
   return { videos, spotifyEmbeds }
 }
 
-function toRepositorio(pages: PageObjectResponse[]): {
-  annualReports: Report[]
-  baseDocuments: Report[]
-} {
-  const annualReports: Report[] = []
-  const baseDocuments: Report[] = []
+function toRepositorio(pages: PageObjectResponse[]): Repository {
+  const repository: Repository = { informes: [], marco: [], especificos: [], otros: [] }
 
   for (const page of pages) {
     const props = page.properties
-    const report: Report = {
+    const tipo = readSelect(props, 'Tipo')
+    const section = repositorySections.find((s) => s.tipo === tipo)?.key ?? 'otros'
+    repository[section].push({
       id: page.id,
       title: readTitle(props, 'Name'),
       year: readNumber(props, 'Año') ?? 0,
       fileSize: readRichText(props, 'Tamaño') || '—',
       downloadUrl: readUrl(props, 'Enlace de descarga') || undefined,
-    }
-    if (readSelect(props, 'Tipo') === 'Informe anual') annualReports.push(report)
-    else baseDocuments.push(report)
+    })
   }
 
   const byYearDesc = (a: Report, b: Report) => b.year - a.year
-  annualReports.sort(byYearDesc)
-  baseDocuments.sort(byYearDesc)
+  for (const docs of Object.values(repository)) docs.sort(byYearDesc)
 
-  return { annualReports, baseDocuments }
+  return repository
 }
 
 function toAliados(pages: PageObjectResponse[]): Partner[] {
@@ -484,13 +480,12 @@ export function getMultimedia(): Promise<Multimedia> {
   return multimediaPromise
 }
 
-type Repositorio = { annualReports: Report[]; baseDocuments: Report[] }
-let repositorioPromise: Promise<Repositorio> | null = null
-export function getRepositorio(): Promise<Repositorio> {
+let repositorioPromise: Promise<Repository> | null = null
+export function getRepositorio(): Promise<Repository> {
   if (!repositorioPromise) {
     repositorioPromise = withFallback(
       'repositorio',
-      { annualReports: mockAnnualReports, baseDocuments: mockBaseDocuments },
+      mockRepository,
       toRepositorio,
       [{ property: 'Año', direction: 'descending' }],
     )

@@ -22,16 +22,24 @@ Abre la base **Repositorio** (aquí mismo) → **Nuevo**, y llena:
 | Columna | Qué poner |
 | --- | --- |
 | Name | El nombre que verá el público, bien escrito. Ejemplo: Informe de gestión REDIPAZ 2026 |
-| Tipo | `Informe anual` para los informes de gestión. `Documento base` para convenios, estatutos, actas y demás |
+| Tipo | Una de las cuatro categorías del punto 4 |
 | Año | El año del documento, solo el número. Ejemplo: 2026 |
 | Tamaño | Lo que pesa, con su unidad. Ejemplo: 2,4 MB |
 | Enlace de descarga | El enlace del paso 2 |
 | Publicado | Marcar **solo al final**, cuando todo esté revisado |
 
-## 4. Dónde aparece
+## 4. Qué Tipo elegir y dónde aparece
 
-- **Informe anual** → sección **Informes de gestión** de la página Repositorio.
-- **Documento base** → sección **Documentos base y convenios**.
+| Tipo | Qué va ahí | Sección en la página |
+| --- | --- | --- |
+| `Informe anual` | Los informes de gestión de la red | Informes de gestión |
+| `Convenio marco` | Los convenios que dan existencia y soporte institucional a REDIPAZ, y sus adendas de adhesión | Convenios marco |
+| `Convenio específico` | Los acuerdos derivados de un convenio marco y las demás alianzas particulares | Convenios específicos |
+| `Otros documentos de interés` | Acuerdos, cartas de intención y documentos de articulación con grupos de investigación, instituciones del Estado, organizaciones sociales y otros actores | Otros documentos de interés |
+
+- Para cambiar un documento de sección, basta con cambiarle el **Tipo** en Notion.
+- Una sección sin documentos no se muestra en la página. Aparece sola cuando tenga el primero.
+- Si un documento queda con el Tipo antiguo `Documento base`, sale en **Otros documentos de interés**.
 
 Los documentos se ordenan por año, del más reciente al más antiguo. Si dejas Año o Tamaño vacíos, simplemente no se muestran.
 

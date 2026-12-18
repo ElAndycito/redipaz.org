@@ -30,6 +30,12 @@ Numeración: `0.x`, desarrollo antes de la publicación; `1.0`, el sitio en redi
 - Noticias y Eventos: columna `Enlace` (URL) en Notion. El detalle de la noticia muestra el enlace
   como un botón «Ver más» y los enlaces escritos dentro del Resumen se pueden abrir con un clic.
   `scripts/verificar-notion.mjs` espera la columna nueva y la guía para publicar eventos la explica.
+- Repositorio en cuatro secciones: Informes de gestión, Convenios marco, Convenios específicos y
+  Otros documentos de interés, a pedido de la red. En Notion, `Tipo` tiene las opciones nuevas
+  `Convenio marco`, `Convenio específico` y `Otros documentos de interés`; una fila con otro Tipo
+  (el antiguo `Documento base`) sale en «Otros documentos de interés». Las secciones se definen en
+  `repositorySections` (`lib/site-data.ts`), solo se muestran las que tienen documentos y arriba
+  hay accesos directos a cada una con su número de documentos.
 
 ### Cambiado
 - «Cátedras y ponencias» queda retirada de forma definitiva: los videos de cátedras y conversatorios

@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 type SectionHeadingProps = {
+  // id del título, para enlazarlo con aria-labelledby.
+  id?: string
   eyebrow?: string
   title: string
   description?: string
@@ -9,6 +11,7 @@ type SectionHeadingProps = {
 }
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   description,
@@ -22,7 +25,7 @@ export function SectionHeading({
             {eyebrow}
           </span>
         ) : null}
-        <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
+        <h2 id={id} className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground text-balance sm:text-4xl">
           {title}
         </h2>
         {description ? (

@@ -565,7 +565,44 @@ export type Report = {
   downloadUrl?: string
 }
 
-export const annualReports: Report[] = [
+// Secciones del Repositorio, en el orden en que salen en la página. `tipo` es
+// la opción de la columna Tipo en Notion. Una fila con otro Tipo (por ejemplo
+// el antiguo «Documento base») cae en «Otros documentos de interés».
+export const repositorySections = [
+  {
+    key: 'informes',
+    tipo: 'Informe anual',
+    title: 'Informes de gestión',
+    description:
+      'Rendición de cuentas anual de la red: actividades, publicaciones, alianzas y balances de cada año desde su fundación.',
+  },
+  {
+    key: 'marco',
+    tipo: 'Convenio marco',
+    title: 'Convenios marco',
+    description:
+      'Los convenios que dan existencia y soporte institucional a la red, de consulta y uso permanente.',
+  },
+  {
+    key: 'especificos',
+    tipo: 'Convenio específico',
+    title: 'Convenios específicos',
+    description:
+      'Los acuerdos que se derivan de los convenios marco y las demás alianzas particulares de la red.',
+  },
+  {
+    key: 'otros',
+    tipo: 'Otros documentos de interés',
+    title: 'Otros documentos de interés',
+    description:
+      'Acuerdos, cartas de intención y documentos de articulación con grupos de investigación, instituciones del Estado, organizaciones sociales y otros actores, en el marco del trabajo por la paz.',
+  },
+] as const
+
+export type RepositorySectionKey = (typeof repositorySections)[number]['key']
+export type Repository = Record<RepositorySectionKey, Report[]>
+
+const annualReports: Report[] = [
   { id: 'r2025', title: 'Informe de gestión 2025', year: 2025, fileSize: '4,2 MB' },
   { id: 'r2024', title: 'Informe de gestión 2024', year: 2024, fileSize: '3,8 MB' },
   { id: 'r2023', title: 'Informe de gestión 2023', year: 2023, fileSize: '3,5 MB' },
@@ -578,32 +615,24 @@ export const annualReports: Report[] = [
   { id: 'r2016', title: 'Informe de gestión 2016', year: 2016, fileSize: '1,6 MB' },
 ]
 
-export const baseDocuments: Report[] = [
-  {
-    id: 'd1',
-    title: 'Convenio marco fundacional de la red',
-    year: 2016,
-    fileSize: '1,1 MB',
-  },
-  {
-    id: 'd2',
-    title: 'Estatutos y reglamento interno',
-    year: 2017,
-    fileSize: '860 KB',
-  },
-  {
-    id: 'd3',
-    title: 'Convenio de cooperación académica interuniversitaria',
-    year: 2019,
-    fileSize: '980 KB',
-  },
-  {
-    id: 'd4',
-    title: 'Política de acceso abierto y publicación',
-    year: 2022,
-    fileSize: '540 KB',
-  },
-]
+export const repository: Repository = {
+  informes: annualReports,
+  marco: [
+    { id: 'd1', title: 'Convenio marco fundacional de la red', year: 2016, fileSize: '1,1 MB' },
+  ],
+  especificos: [
+    {
+      id: 'd3',
+      title: 'Convenio de cooperación académica interuniversitaria',
+      year: 2019,
+      fileSize: '980 KB',
+    },
+  ],
+  otros: [
+    { id: 'd2', title: 'Estatutos y reglamento interno', year: 2017, fileSize: '860 KB' },
+    { id: 'd4', title: 'Política de acceso abierto y publicación', year: 2022, fileSize: '540 KB' },
+  ],
+}
 
 // -----------------------------------------------------------------------------
 
